@@ -57,8 +57,8 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
-  spriteTessellationDetail: -1
-  spriteGeometrySubdivision: -1
+  spriteTessellationDetail: 0.718
+  spriteGeometrySubdivision: 0.081
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -115,7 +115,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0.718
       bones: []
       spriteID: 9bdd7c1e3125b2d40800000000000000
       internalID: 5560628410264837561
