@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5873c0ca930e7ed4c808b10621d67b2a
+guid: 904e5da183a32af46b9ba97d9ba37a31
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5560628410264837561
-    second: Group 1911_0
+      213: -583547865151786046
+    second: Slide 16_9 - 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -57,8 +57,8 @@ TextureImporter:
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
-  spriteTessellationDetail: 0.718
-  spriteGeometrySubdivision: 0.081
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -102,23 +102,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Group 1911_0
+      name: Slide 16_9 - 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1783
-        height: 1797
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0.718
+      tessellationDetail: -1
       bones: []
-      spriteID: 9bdd7c1e3125b2d40800000000000000
-      internalID: 5560628410264837561
+      spriteID: 2c3b034fe42d6e7f0800000000000000
+      internalID: -583547865151786046
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Group 1911_0: 5560628410264837561
+      Slide 16_9 - 1_0: -583547865151786046
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

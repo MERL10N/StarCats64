@@ -125,7 +125,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5560628410264837561, guid: 5873c0ca930e7ed4c808b10621d67b2a, type: 3}
+  m_Sprite: {fileID: 7317385379268905626, guid: 9446d05494c0b2341a8501cad0d00ae8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -148,3 +148,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46fd614ceb0468d43a4dbcf787a46d3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  ship: {fileID: 0}
