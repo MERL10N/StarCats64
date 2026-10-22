@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e86b5aa34b25f4a48956dafab3638d17
+guid: 9446d05494c0b2341a8501cad0d00ae8
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8984396949892417185
-    second: ship-top_0
+      213: 7317385379268905626
+    second: Group 1911 (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ship-top_0
+      name: Group 1911 (1)_0
       rect:
         serializedVersion: 2
-        x: 6
-        y: 17
-        width: 1579
-        height: 2485
+        x: 0
+        y: 0
+        width: 159
+        height: 160
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f593f805392015380800000000000000
-      internalID: -8984396949892417185
+      spriteID: a9ac5f7bb339c8560800000000000000
+      internalID: 7317385379268905626
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ship-top_0: -8984396949892417185
+      Group 1911 (1)_0: 7317385379268905626
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
