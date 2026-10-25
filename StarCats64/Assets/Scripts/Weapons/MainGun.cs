@@ -1,3 +1,4 @@
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -35,5 +36,10 @@ public class MainGun : Weapon
        // coolDownTimer = fireDelay;
         Debug.Log("Pew!");
         Instantiate(bulletPrefab, transform.position, transform.rotation);
+    }
+
+    override protected void ExecuteFire()
+    {
+        return;
     }
 }

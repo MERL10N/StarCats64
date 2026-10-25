@@ -24,6 +24,7 @@ public abstract class Weapon : MonoBehaviour
             }
         }
     }
+
+    protected abstract void ExecuteFire();
 }
 
-protected abstract void ExecuteFire();
