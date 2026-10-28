@@ -7,6 +7,7 @@ public abstract class Weapon : MonoBehaviour
     public float fireRate = 5f;
     public bool hasInfiniteAmmo;
     public int currentAmmo = 0;
+   
     
     private float nextFireTime = 0f;
 
@@ -20,11 +21,15 @@ public abstract class Weapon : MonoBehaviour
                 if (!hasInfiniteAmmo) 
                     currentAmmo--;
 
-                ExecuteFire();
+                FireWeapon();
+            }
+            else
+            {
+                Debug.Log("Out of ammo!");
             }
         }
     }
-
-    protected abstract void ExecuteFire();
+    protected abstract void FireWeapon();
 }
+
 

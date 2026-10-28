@@ -13,29 +13,37 @@ public class MainGun : Weapon
    [SerializeField]
    private float projectileSpeed = 15f;
 
-    [SerializeField] private InputActionReference shootActionReference;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+   [SerializeField] 
+   private float projectileLifetime = 2f;
+   
+   [SerializeField]
+   private InputAction fireMachineGun;
+
+   void Start()
+   {
+       fireMachineGun = InputSystem.actions.FindAction("Attack");
+   }
 
     // Update is called once per frame
     void Update()
     {
-        
-        if (shootActionReference.action.triggered)
+        if (fireMachineGun.IsPressed())
         {
-            FireWeapon();
+            Fire();
         }
     }
 
-    private void FireWeapon()
+    protected override void FireWeapon()
     {
-       // coolDownTimer = fireDelay;
+        GameObject projectile = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.linearVelocity = firePoint.up * projectileSpeed;
+        }
         Debug.Log("Pew!");
-        Instantiate(bulletPrefab, transform.position, transform.rotation);
+        
+        Destroy(projectile, projectileLifetime);
     }
 
     override protected void ExecuteFire()
