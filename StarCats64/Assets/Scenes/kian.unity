@@ -394,80 +394,6 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
---- !u!1001 &289665598
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 944850738}
-    m_Modifications:
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5241731233131816039, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_Name
-      value: Rocket
-      objectReference: {fileID: 0}
-    - target: {fileID: 8806475321651986718, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-      propertyPath: m_BodyType
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
---- !u!4 &289665599 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 125235403171457572, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-  m_PrefabInstance: {fileID: 289665598}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &419692814
 GameObject:
   m_ObjectHideFlags: 0
@@ -829,8 +755,7 @@ Transform:
   m_LocalPosition: {x: -0.12, y: 2.8, z: 0}
   m_LocalScale: {x: 0.5287087, y: 0.51047885, z: 1.4590713}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 289665599}
+  m_Children: []
   m_Father: {fileID: 1416665270}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &944850739
@@ -849,10 +774,10 @@ MonoBehaviour:
   fireRate: 1
   hasInfiniteAmmo: 0
   currentAmmo: 5
-  rocketPrefab: {fileID: 2060107197}
+  rocketPrefab: {fileID: 5241731233131816039, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
   spriteExplosionPrefab: {fileID: 739005420964243162, guid: 201c0e5b0b12a4089805bd81166cebc2, type: 3}
   firePoint: {fileID: 139993155}
-  projectileSpeed: 2
+  projectileSpeed: 5
   projectileLifetime: 1
   fireRocket:
     m_Name: Fire Rocket
@@ -1344,11 +1269,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1766653061}
   m_CullTransparentMesh: 1
---- !u!1 &2060107197 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5241731233131816039, guid: 21f84d89c69bb432a82076bd6fa5bcfb, type: 3}
-  m_PrefabInstance: {fileID: 289665598}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5633616555607209386
 PrefabInstance:
   m_ObjectHideFlags: 0
