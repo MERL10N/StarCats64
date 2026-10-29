@@ -1,3 +1,4 @@
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -43,5 +44,10 @@ public class MainGun : Weapon
         Debug.Log("Pew!");
         
         Destroy(projectile, projectileLifetime);
+    }
+
+    override protected void ExecuteFire()
+    {
+        return;
     }
 }
