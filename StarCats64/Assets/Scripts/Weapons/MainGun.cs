@@ -45,9 +45,4 @@ public class MainGun : Weapon
         
         Destroy(projectile, projectileLifetime);
     }
-
-    override protected void ExecuteFire()
-    {
-        return;
-    }
 }
