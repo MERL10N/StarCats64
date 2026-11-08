@@ -1,19 +1,19 @@
 using UnityEngine;
 
-public class Boost : MonoBehaviour
+public abstract class Boost : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
   
     }
-    public virtual void Trigger()
-    {
+    public abstract void Trigger();
 
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
+        if (!other.CompareTag("Player"))
+            return;
+
         Trigger();
         Destroy(gameObject);
     }

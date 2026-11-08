@@ -10,8 +10,6 @@ public class BoostManager : MonoBehaviour
 
     private float timer;
     int type;
-    private enum boost_type {HEALTH=0, SPEED, DAMAGE}
-
 
     void Start()
     {
