@@ -1,0 +1,92 @@
+using Ink.Runtime;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+
+public class DialogueManager : MonoBehaviour
+{
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    [SerializeField] private TextMeshProUGUI dialogueText;
+    [SerializeField] private GameObject dialogueBox;
+
+    InputAction next;
+
+    //Runtime Vars
+    public bool isTypeWriterRunning = false;
+    public bool IsDialogueRunning = false;
+    private List<string> subStrings = new();
+    private int currentSubStringIndex = 0;
+    private string currentTypeStr;
+  
+
+    //Tuning Vars
+    [SerializeField] private float typeWriterSpeed;
+
+    // Ink setup
+    private Story story;
+    public TextAsset dialogueTextAsset;
+
+    void Start()
+    {
+        startDialogue(dialogueTextAsset);
+        next = InputSystem.actions.FindAction("Jump");
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (next.WasPressedThisFrame())
+        {
+            StepDialogue();
+        }
+    }
+
+    public void startDialogue(TextAsset inkjson)
+    {
+        story = new Story(inkjson.text);
+        StepDialogue();
+        dialogueBox.SetActive(true);
+    }
+
+    private void StepDialogue()
+    {
+        if (isTypeWriterRunning)
+        {
+            StopAllCoroutines();
+            dialogueText.text = currentTypeStr;
+            isTypeWriterRunning = false;
+        } else if (story.canContinue)
+        {
+            currentTypeStr = story.Continue();
+            StartCoroutine(TypeWriter(currentTypeStr));
+        }
+        else
+        {
+            dialogueText.text = "";
+            dialogueBox.SetActive(false);
+        }
+
+    }
+
+    private IEnumerator TypeWriter(string dialogue)
+    {
+        isTypeWriterRunning = true;
+        string stringToBuild = "";
+        currentTypeStr = dialogue;
+
+        foreach (char character in dialogue)
+        {
+            stringToBuild = stringToBuild + character;
+            dialogueText.text = stringToBuild;
+            yield return new WaitForSeconds(typeWriterSpeed);
+        }
+        isTypeWriterRunning = false;
+    }
+}
