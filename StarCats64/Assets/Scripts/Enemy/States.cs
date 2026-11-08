@@ -91,6 +91,7 @@ public class AttackState : IState
     // ReSharper disable Unity.PerformanceAnalysis
     public void Update()
     {
+        enemy.Shoot();
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
             enemy.stateMachine.ChangeState(new AttackState(enemy));

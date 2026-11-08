@@ -10,12 +10,16 @@ public class Enemy : MonoBehaviour
     public Transform target;
 
     public float moveSpeed = 0.2f;
-
-    [SerializeField] private float fireRate = 1f;
+    
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
+    [SerializeField] private Transform firePoint2;
+    [SerializeField] private float fireRate = 1;
+    [SerializeField] private float nextFireTime = 0f;
+    [SerializeField] private float projectileSpeed = 15f;
+    [SerializeField] private float projectileLifetime = 2f;
 
     private void Awake()
     {
@@ -34,9 +38,22 @@ public class Enemy : MonoBehaviour
 
     public void Shoot()
     {
-        if (bulletPrefab && firePoint)
+        if (bulletPrefab && firePoint && firePoint2)
         {
-            Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+            if (Time.time >= nextFireTime)
+            {
+                GameObject projectile = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+                GameObject projectile2 = Instantiate(bulletPrefab, firePoint2.position, firePoint2.rotation);
+
+                nextFireTime = Time.time + 1f / fireRate;
+       
+                bulletPrefab.transform.position = Vector3.MoveTowards(bulletPrefab.transform.position, target.position, projectileSpeed * Time.deltaTime);
+
+                Debug.Log("Pew!");
+
+                Destroy(projectile, projectileLifetime);
+                Destroy(projectile2, projectileLifetime);
+            }
         }
     }
 

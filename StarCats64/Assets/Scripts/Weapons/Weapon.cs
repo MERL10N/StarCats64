@@ -11,7 +11,7 @@ public abstract class Weapon : MonoBehaviour
     
     private float nextFireTime = 0f;
 
-    public void Fire()
+    protected void Fire()
     {
         if (Time.time >= nextFireTime)
         {
