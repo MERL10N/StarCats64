@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 public class PauseManager : MonoBehaviour
 {   
     public GameObject pauseMenu;
+    public GameObject rocket;
+
     private bool isPaused = false;
     void Start()
     {
@@ -28,12 +30,14 @@ public class PauseManager : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
         pauseMenu.SetActive(true);
+        rocket.SetActive(false);
     }
     public void ResumeGame()
     {
         isPaused = false;
         Time.timeScale = 1f;
         pauseMenu.SetActive(false);
+        rocket.SetActive(true);
     }
     public void RestartGame()
     {
