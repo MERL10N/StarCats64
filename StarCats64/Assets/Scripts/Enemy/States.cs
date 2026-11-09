@@ -7,14 +7,13 @@ public class IdleState : IState
     {
         this.enemy = enemy;
     }
-    // ReSharper disable Unity.PerformanceAnalysis
+
     public void Enter()
     {
         Debug.Log("Idle");
         enemy.spriteRenderer.color = Color.green;
     }
-
-    // ReSharper disable Unity.PerformanceAnalysis
+    
     public void Update()
     {
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
@@ -25,10 +24,6 @@ public class IdleState : IState
         {
             enemy.stateMachine.ChangeState(new AttackState(enemy));
         }
-    }
-    public void Exit()
-    {
-    
     }
 }
 
@@ -45,8 +40,7 @@ public class ChaseState : IState
         Debug.Log("Chase");
         enemy.spriteRenderer.color = Color.yellow;
     }
-
-    // ReSharper disable Unity.PerformanceAnalysis
+    
     public void Update()
     {
         enemy.FaceTarget();
@@ -68,10 +62,6 @@ public class ChaseState : IState
             enemy.stateMachine.ChangeState(new IdleState(enemy));
         }
     }
-    public void Exit()
-    {
-    
-    }
 }
 
 
@@ -83,14 +73,12 @@ public class AttackState : IState
     {
         this.enemy = enemy;
     }
-    // ReSharper disable Unity.PerformanceAnalysis
     public void Enter()
     {
         Debug.Log("Attack");
         enemy.spriteRenderer.color = Color.red;
     }
-
-    // ReSharper disable Unity.PerformanceAnalysis
+    
     public void Update()
     {
         enemy.FaceTarget();
@@ -103,10 +91,6 @@ public class AttackState : IState
         {
             enemy.stateMachine.ChangeState(new IdleState(enemy));
         }
-    }
-    public void Exit()
-    {
-    
     }
 }
 

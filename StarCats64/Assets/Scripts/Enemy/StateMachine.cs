@@ -6,7 +6,6 @@ public class StateMachine : MonoBehaviour
 
     public void ChangeState(IState state)
     {
-        currentState?.Exit();
         currentState = state;
         currentState.Enter();
     }
