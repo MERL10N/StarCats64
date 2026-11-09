@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
     public Transform target;
 
     public float moveSpeed = 0.2f;
+    public float angleOfRotation = 30f;
+    
     
         
     [Header("Shooting")]
@@ -44,6 +46,15 @@ public class Enemy : MonoBehaviour
             {
                 GameObject projectile = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
                 GameObject projectile2 = Instantiate(bulletPrefab, firePoint2.position, firePoint2.rotation);
+                
+                Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
+                Rigidbody2D rb2 = projectile2.GetComponent<Rigidbody2D>();
+
+                if (rb && rb2)
+                {
+                    rb.linearVelocity = -firePoint.up * projectileSpeed;
+                    rb2.linearVelocity = -firePoint.up * projectileSpeed;
+                }
 
                 nextFireTime = Time.time + 1f / fireRate;
        
@@ -55,6 +66,14 @@ public class Enemy : MonoBehaviour
                 Destroy(projectile2, projectileLifetime);
             }
         }
+    }
+
+    public void FaceTarget()
+    {
+        if (!target) return;
+        Vector3 direction = target.position - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
     }
 
     public void DealDamage()

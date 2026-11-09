@@ -49,12 +49,14 @@ public class ChaseState : IState
     // ReSharper disable Unity.PerformanceAnalysis
     public void Update()
     {
+        enemy.FaceTarget();
         if (enemy.target)
         {
             enemy.transform.position = Vector3.MoveTowards(
                 enemy.transform.position,
                        enemy.target.position, 
                 enemy.moveSpeed * Time.deltaTime);
+            
         }
 
         if (enemy.DistanceToTarget() <= 5f)
@@ -91,10 +93,11 @@ public class AttackState : IState
     // ReSharper disable Unity.PerformanceAnalysis
     public void Update()
     {
+        enemy.FaceTarget();
         enemy.Shoot();
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
-            enemy.stateMachine.ChangeState(new AttackState(enemy));
+            enemy.stateMachine.ChangeState(new ChaseState(enemy));
         }
         else if (enemy.DistanceToTarget() >= 10f)
         {
