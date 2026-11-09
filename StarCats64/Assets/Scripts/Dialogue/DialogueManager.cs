@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -13,6 +14,8 @@ public class DialogueManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    private ReferenceManager referenceManager;
+
     [SerializeField] private TextMeshProUGUI dialogueText;
     [SerializeField] private GameObject dialogueBox;
 
@@ -21,8 +24,6 @@ public class DialogueManager : MonoBehaviour
     //Runtime Vars
     public bool isTypeWriterRunning = false;
     public bool IsDialogueRunning = false;
-    private List<string> subStrings = new();
-    private int currentSubStringIndex = 0;
     private string currentTypeStr;
   
 
@@ -32,9 +33,18 @@ public class DialogueManager : MonoBehaviour
     // Ink setup
     private Story story;
     public TextAsset dialogueTextAsset;
+    private UnityEvent PauseEvent;
+    private UnityEvent ResumeEvent;
 
     void Start()
     {
+        referenceManager = ReferenceManager.Instance;
+        PauseEvent = referenceManager.PauseManager.pausedEvent;
+        ResumeEvent = referenceManager.PauseManager.resumedEvent;
+
+        PauseEvent.AddListener(onPauseTrigger);
+        ResumeEvent.AddListener(onResumeTrigger);
+
         startDialogue(dialogueTextAsset);
         next = InputSystem.actions.FindAction("Jump");
     }
@@ -88,5 +98,15 @@ public class DialogueManager : MonoBehaviour
             yield return new WaitForSeconds(typeWriterSpeed);
         }
         isTypeWriterRunning = false;
+    }
+
+    private void onPauseTrigger()
+    {
+        dialogueBox.SetActive(false);
+    }
+
+    private void onResumeTrigger() 
+    {
+        dialogueBox.SetActive(true);
     }
 }
