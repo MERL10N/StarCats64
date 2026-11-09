@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class IState
+public interface IState
 {
     public abstract void Enter();
     public abstract void Update();

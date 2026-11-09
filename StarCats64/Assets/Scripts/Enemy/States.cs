@@ -3,19 +3,30 @@ using UnityEngine;
 public class IdleState : IState
 {
     private readonly Enemy enemy;
-    public override void Enter()
+    public IdleState(Enemy enemy)
+    {
+        this.enemy = enemy;
+    }
+    // ReSharper disable Unity.PerformanceAnalysis
+    public void Enter()
     {
         Debug.Log("Idle");
+        enemy.spriteRenderer.color = Color.green;
     }
 
-    public override void Update()
+    // ReSharper disable Unity.PerformanceAnalysis
+    public void Update()
     {
-        if (enemy.CanSeeTarget())
+        if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
-            enemy.stateMachine.ChangeState(new ChaseState());
+            enemy.stateMachine.ChangeState(new ChaseState(enemy));
+        }
+        else if (enemy.DistanceToTarget() < 5f)
+        {
+            enemy.stateMachine.ChangeState(new AttackState(enemy));
         }
     }
-    public override void Exit()
+    public void Exit()
     {
     
     }
@@ -24,19 +35,40 @@ public class IdleState : IState
 public class ChaseState : IState
 {
     private readonly Enemy enemy;
-    public override void Enter()
+
+    public ChaseState(Enemy enemy)
     {
-        Debug.Log("Attack");
+        this.enemy = enemy;
+    }
+    public void Enter()
+    {
+        Debug.Log("Chase");
+        enemy.spriteRenderer.color = Color.yellow;
     }
 
-    public override void Update()
+    // ReSharper disable Unity.PerformanceAnalysis
+    public void Update()
     {
-        if (enemy.DistanceToTarget() < 5f)
+        enemy.FaceTarget();
+        if (enemy.target)
         {
-            enemy.stateMachine.ChangeState(new AttackState());
+            enemy.transform.position = Vector3.MoveTowards(
+                enemy.transform.position,
+                       enemy.target.position, 
+                enemy.moveSpeed * Time.deltaTime);
+            
+        }
+
+        if (enemy.DistanceToTarget() <= 5f)
+        {
+            enemy.stateMachine.ChangeState(new AttackState(enemy));
+        }
+        else if (enemy.DistanceToTarget() >= 10f)
+        {
+            enemy.stateMachine.ChangeState(new IdleState(enemy));
         }
     }
-    public override void Exit()
+    public void Exit()
     {
     
     }
@@ -45,16 +77,34 @@ public class ChaseState : IState
 
 public class AttackState : IState
 {
-    public override void Enter()
+    private readonly Enemy enemy;
+
+    public AttackState(Enemy enemy)
+    {
+        this.enemy = enemy;
+    }
+    // ReSharper disable Unity.PerformanceAnalysis
+    public void Enter()
     {
         Debug.Log("Attack");
+        enemy.spriteRenderer.color = Color.red;
     }
 
-    public override void Update()
+    // ReSharper disable Unity.PerformanceAnalysis
+    public void Update()
     {
-    
+        enemy.FaceTarget();
+        enemy.Shoot();
+        if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
+        {
+            enemy.stateMachine.ChangeState(new ChaseState(enemy));
+        }
+        else if (enemy.DistanceToTarget() >= 10f)
+        {
+            enemy.stateMachine.ChangeState(new IdleState(enemy));
+        }
     }
-    public override void Exit()
+    public void Exit()
     {
     
     }

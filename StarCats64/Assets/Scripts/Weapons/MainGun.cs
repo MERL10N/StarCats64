@@ -1,6 +1,7 @@
 using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Pool;
 
 public class MainGun : Weapon
 {
