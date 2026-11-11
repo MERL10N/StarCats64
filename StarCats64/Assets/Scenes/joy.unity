@@ -1942,7 +1942,7 @@ MonoBehaviour:
   boost: {fileID: 5633616555607209387}
   healthBoost: {fileID: 648274672}
   speedBoost: {fileID: 1193134367121629796}
-  dmgBoost: {fileID: 648274672}
+  dmgBoost: {fileID: 1551009980094636337}
 --- !u!114 &1336600029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2980,6 +2980,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1551009978603094314, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
   m_PrefabInstance: {fileID: 2748578065439133263}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1551009980094636337 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5799475117414949689, guid: 908891885999bb549971970c011a5046, type: 3}
+  m_PrefabInstance: {fileID: 3525740714722162749}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2748578065439133263
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2992,13 +2997,13 @@ PrefabInstance:
       propertyPath: ship
       value: 
       objectReference: {fileID: 1416665271}
-    - target: {fileID: 997401902005138676, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
-      propertyPath: m_Offset.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1551009978603094314, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
       propertyPath: m_Name
       value: SpeedBoost
+      objectReference: {fileID: 0}
+    - target: {fileID: 1551009978603094314, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2365886535160737639, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3045,6 +3050,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9759a7490e895ab40b1b63384a55733f, type: 3}
+--- !u!1001 &3525740714722162749
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3358939215108061205, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5799475117414949689, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_Name
+      value: DamageBoost
+      objectReference: {fileID: 0}
+    - target: {fileID: 8499947063427457158, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: ship
+      value: 
+      objectReference: {fileID: 1416665271}
+    - target: {fileID: 8499947063427457158, guid: 908891885999bb549971970c011a5046, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 908891885999bb549971970c011a5046, type: 3}
 --- !u!1001 &5633616555607209386
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3178,5 +3248,6 @@ SceneRoots:
   - {fileID: 5633616555607209386}
   - {fileID: 7682595979327678226}
   - {fileID: 2748578065439133263}
+  - {fileID: 3525740714722162749}
   - {fileID: 419692817}
   - {fileID: 2123636117}

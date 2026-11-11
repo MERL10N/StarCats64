@@ -31,7 +31,7 @@ public class BoostManager : MonoBehaviour
 
     private GameObject makeBoost()
     {
-        type = Random.Range(0,2);
+        type = Random.Range(0,3);
 
         if (type == 0)
         {
