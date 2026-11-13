@@ -1,6 +1,8 @@
+
 public interface GameMode
 {
     void StartGame();
-    void CompleteLevel();
+    void EnemyDefeated();
+    void EndGame();
     bool IsGameComplete();
 }
