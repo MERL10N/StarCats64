@@ -64,6 +64,11 @@ public class MainGun : Weapon
         ReleaseAfterTime(projectile, projectileLifetime);
     }
 
+    protected override void DoDamage(int health)
+    {
+        
+    }
+
     private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
     {
         yield return new WaitForSeconds(time);

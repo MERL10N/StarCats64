@@ -67,6 +67,10 @@ public class RocketLauncher : Weapon
         
         StartCoroutine(ExplodeRoutine(projectile, projectileLifetime));
     }
+
+    protected override void DoDamage(int damage)
+    {
+    }
     
     private IEnumerator ExplodeRoutine(GameObject rocket, float delay)
     {

@@ -30,6 +30,8 @@ public abstract class Weapon : MonoBehaviour
         }
     }
     protected abstract void FireWeapon();
+
+    protected abstract void DoDamage(int health);
 }
 
 
