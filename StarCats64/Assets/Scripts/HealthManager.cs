@@ -14,11 +14,11 @@ public class HealthManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     public void TakeDamage(int damage)
     {
+        Debug.Log("Health: " + health);
         health -= damage;
         if (health < 0) health = 0;
     }
