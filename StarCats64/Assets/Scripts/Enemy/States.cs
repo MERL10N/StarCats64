@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class IdleState : IState
 {
@@ -53,6 +54,11 @@ public class ChaseState : IState
             
         }
 
+        if (enemy.HealthManager.health <= 0)
+        {
+            enemy.stateMachine.ChangeState(new DeathState(enemy));
+        }
+
         if (enemy.DistanceToTarget() <= 5f)
         {
             enemy.stateMachine.ChangeState(new AttackState(enemy));
@@ -83,6 +89,12 @@ public class AttackState : IState
     {
         enemy.FaceTarget();
         enemy.Shoot();
+
+        if (enemy.HealthManager.health <= 0)
+        {
+            enemy.stateMachine.ChangeState(new DeathState(enemy));
+        }
+        
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
             enemy.stateMachine.ChangeState(new ChaseState(enemy));
@@ -92,5 +104,26 @@ public class AttackState : IState
             enemy.stateMachine.ChangeState(new IdleState(enemy));
         }
     }
+}
+
+public class DeathState : IState 
+{
+    private readonly Enemy enemy;
+
+    public DeathState(Enemy enemy)
+    {
+        this.enemy = enemy;
+    }
+
+    public void Enter()
+    {
+        Debug.Log("Death");
+    }
+
+    public void Update()
+    {
+        enemy.Dies();
+    }
+
 }
 

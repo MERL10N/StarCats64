@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
@@ -11,8 +11,8 @@ public class Enemy : MonoBehaviour
 
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
-    
-    private HealthManager healthManager;
+
+    public HealthManager HealthManager { get; private set; }
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
@@ -23,7 +23,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float projectileLifetime = 2f;
 
-    private UnityEngine.Pool.ObjectPool<GameObject> bulletPool;
+    private ObjectPool<GameObject> bulletPool;
 
     
     private void Start()
@@ -31,9 +31,9 @@ public class Enemy : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         stateMachine = gameObject.AddComponent<StateMachine>();
         stateMachine.ChangeState(new IdleState(this));
-        healthManager = GetComponent<HealthManager>();
+        HealthManager = GetComponent<HealthManager>();
         
-        bulletPool = new UnityEngine.Pool.ObjectPool<GameObject>(
+        bulletPool = new ObjectPool<GameObject>(
             createFunc: () =>
             {
                 GameObject obj = Instantiate(bulletPrefab);
@@ -62,11 +62,7 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         stateMachine.Update();
-        Debug.Log("Enemy Health: " + healthManager.health);
-        if (healthManager.health == 0)
-        {
-            Dies();
-        }
+        Debug.Log("Enemy Health: " + HealthManager.health);
     }
 
     public bool CanSeeTarget() => DistanceToTarget() < 10f;
