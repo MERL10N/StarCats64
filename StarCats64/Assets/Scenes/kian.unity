@@ -3072,6 +3072,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 8222931674622742298, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -3085,6 +3089,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8222931674622742298, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2053375552}
+    - targetCorrespondingSourceObject: {fileID: 8222931674622742298, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2053375557}
   m_SourcePrefab: {fileID: 100100000, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
 --- !u!4 &2053375547 stripped
 Transform:
@@ -3105,6 +3112,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   health: 30
   maxHealth: 50
+--- !u!70 &2053375557
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958073860}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 7.67, y: 3.3500004}
+  m_Direction: 0
 --- !u!1001 &5633616555607209386
 PrefabInstance:
   m_ObjectHideFlags: 0

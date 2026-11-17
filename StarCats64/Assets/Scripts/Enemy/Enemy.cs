@@ -60,8 +60,6 @@ public class Enemy : MonoBehaviour
        
                 bulletPrefab.transform.position = Vector3.MoveTowards(bulletPrefab.transform.position, target.position, projectileSpeed * Time.deltaTime);
 
-                Debug.Log("Pew!");
-
                 Destroy(projectile, projectileLifetime);
                 Destroy(projectile2, projectileLifetime);
             }

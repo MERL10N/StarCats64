@@ -9,7 +9,7 @@ public class MainGun : Weapon
     [SerializeField]
     private GameObject bulletPrefab;
     
-    [SerializeField]
+    [SerializeField] 
     private Transform firePoint;
     
    [SerializeField]
@@ -23,11 +23,21 @@ public class MainGun : Weapon
    
    private ObjectPool<GameObject> bulletPool;
 
-   void Start()
+   private void Start()
    {
        fireMachineGun = InputSystem.actions.FindAction("Attack");
        bulletPool = new ObjectPool<GameObject>(
-           createFunc: () => Instantiate(bulletPrefab),
+           createFunc: () =>
+           {
+               GameObject obj = Instantiate(bulletPrefab);
+               PlayerProjectile proj = obj.GetComponent<PlayerProjectile>();
+               if (proj)
+               {
+                   proj.BulletPool = bulletPool;
+               }
+
+               return obj;
+           },
            actionOnGet: (obj) =>
            {
                obj.transform.position = firePoint.position;
@@ -35,7 +45,7 @@ public class MainGun : Weapon
                obj.SetActive(true);
            },
            actionOnRelease: (obj) => obj.SetActive(false),
-           actionOnDestroy: (obj) => obj.SetActive(obj),
+           actionOnDestroy: (obj) => Destroy(obj),
            collectionCheck: false,
            defaultCapacity: 20,
            maxSize: 100
@@ -43,7 +53,7 @@ public class MainGun : Weapon
    }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
         if (fireMachineGun.IsPressed())
         {
@@ -51,30 +61,26 @@ public class MainGun : Weapon
         }
     }
 
+    // ReSharper disable Unity.PerformanceAnalysis
     protected override void FireWeapon()
     {
         GameObject projectile = bulletPool.Get();
         Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-        if (rb != null)
+        if (rb)
         {
             rb.linearVelocity = firePoint.up * projectileSpeed;
         }
-        Debug.Log("Pew!");
         
-        ReleaseAfterTime(projectile, projectileLifetime);
+        StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
     }
-
-    protected override void DoDamage(int health)
-    {
-        
-    }
+    
 
     private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
     {
         yield return new WaitForSeconds(time);
         if (projectile.activeSelf)
         {
-            projectile.SetActive(false);
+            bulletPool.Release(projectile);
         }
     }
 }
