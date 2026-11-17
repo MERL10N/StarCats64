@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Pool;
+using UnityEngine.Rendering;
 
 public class Enemy : MonoBehaviour
 {
@@ -12,7 +12,7 @@ public class Enemy : MonoBehaviour
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
     
-    
+    private HealthManager healthManager;
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
@@ -23,7 +23,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float projectileLifetime = 2f;
 
-    private ObjectPool<GameObject> bulletPool;
+    private UnityEngine.Pool.ObjectPool<GameObject> bulletPool;
 
     
     private void Start()
@@ -31,8 +31,9 @@ public class Enemy : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         stateMachine = gameObject.AddComponent<StateMachine>();
         stateMachine.ChangeState(new IdleState(this));
+        healthManager = GetComponent<HealthManager>();
         
-        bulletPool = new ObjectPool<GameObject>(
+        bulletPool = new UnityEngine.Pool.ObjectPool<GameObject>(
             createFunc: () =>
             {
                 GameObject obj = Instantiate(bulletPrefab);
@@ -61,6 +62,11 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         stateMachine.Update();
+        Debug.Log("Enemy Health: " + healthManager.health);
+        if (healthManager.health == 0)
+        {
+            Dies();
+        }
     }
 
     public bool CanSeeTarget() => DistanceToTarget() < 10f;
@@ -109,5 +115,10 @@ public class Enemy : MonoBehaviour
         Vector3 direction = target.position - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
+    }
+
+    public void Dies()
+    {
+        Destroy(gameObject);
     }
 }
