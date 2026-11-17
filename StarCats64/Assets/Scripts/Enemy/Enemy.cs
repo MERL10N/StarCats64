@@ -1,6 +1,6 @@
-using System;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
+using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
@@ -23,11 +23,39 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float projectileLifetime = 2f;
 
-    private void Awake()
+    private ObjectPool<GameObject> bulletPool;
+
+    
+    private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         stateMachine = gameObject.AddComponent<StateMachine>();
         stateMachine.ChangeState(new IdleState(this));
+        
+        bulletPool = new ObjectPool<GameObject>(
+            createFunc: () =>
+            {
+                GameObject obj = Instantiate(bulletPrefab);
+                PlayerProjectile proj = obj.GetComponent<PlayerProjectile>();
+                if (proj)
+                {
+                    proj.BulletPool = bulletPool;
+                }
+
+                return obj;
+            },
+            actionOnGet: (obj) =>
+            {
+                obj.transform.position = firePoint.position;
+                obj.transform.rotation = firePoint.rotation;
+                obj.SetActive(true);
+            },
+            actionOnRelease: (obj) => obj.SetActive(false),
+            actionOnDestroy: (obj) => Destroy(obj),
+            collectionCheck: false,
+            defaultCapacity: 20,
+            maxSize: 100
+        );
     }
 
     private void Update()
@@ -60,9 +88,18 @@ public class Enemy : MonoBehaviour
        
                 bulletPrefab.transform.position = Vector3.MoveTowards(bulletPrefab.transform.position, target.position, projectileSpeed * Time.deltaTime);
 
-                Destroy(projectile, projectileLifetime);
-                Destroy(projectile2, projectileLifetime);
+                StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
+                StartCoroutine(ReleaseAfterTime(projectile2, projectileLifetime));
             }
+        }
+    }
+    
+    private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
+    {
+        yield return new WaitForSeconds(time);
+        if (projectile.activeSelf)
+        {
+            bulletPool.Release(projectile);
         }
     }
     
