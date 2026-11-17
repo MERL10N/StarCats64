@@ -4,8 +4,8 @@ using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
-    public StateMachine stateMachine { get; private set; }
-    public SpriteRenderer spriteRenderer { get; private set; }
+    public StateMachine StateMachine { get; private set; }
+    public SpriteRenderer SpriteRenderer { get; private set; }
     
     public Transform target;
     
@@ -31,9 +31,9 @@ public class Enemy : MonoBehaviour
     
     private void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        stateMachine = gameObject.AddComponent<StateMachine>();
-        stateMachine.ChangeState(new IdleState(this));
+        SpriteRenderer = GetComponent<SpriteRenderer>();
+        StateMachine = gameObject.AddComponent<StateMachine>();
+        StateMachine.ChangeState(new IdleState(this));
         HealthManager = GetComponent<HealthManager>();
         
         bulletPool = new ObjectPool<GameObject>(
@@ -63,7 +63,7 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        stateMachine.Update();
+        StateMachine.Update();
         Debug.Log("Enemy Health: " + HealthManager.health);
     }
 

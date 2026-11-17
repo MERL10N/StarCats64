@@ -12,18 +12,18 @@ public class IdleState : IState
     public void Enter()
     {
         Debug.Log("Idle");
-        enemy.spriteRenderer.color = Color.green;
+        enemy.SpriteRenderer.color = Color.green;
     }
     
     public void Update()
     {
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
-            enemy.stateMachine.ChangeState(new ChaseState(enemy));
+            enemy.StateMachine.ChangeState(new ChaseState(enemy));
         }
         else if (enemy.DistanceToTarget() < 5f)
         {
-            enemy.stateMachine.ChangeState(new AttackState(enemy));
+            enemy.StateMachine.ChangeState(new AttackState(enemy));
         }
     }
 }
@@ -39,7 +39,7 @@ public class ChaseState : IState
     public void Enter()
     {
         Debug.Log("Chase");
-        enemy.spriteRenderer.color = Color.yellow;
+        enemy.SpriteRenderer.color = Color.yellow;
     }
     
     public void Update()
@@ -56,16 +56,16 @@ public class ChaseState : IState
 
         if (enemy.HealthManager.health <= 0)
         {
-            enemy.stateMachine.ChangeState(new DeathState(enemy));
+            enemy.StateMachine.ChangeState(new DeathState(enemy));
         }
 
         if (enemy.DistanceToTarget() <= 5f)
         {
-            enemy.stateMachine.ChangeState(new AttackState(enemy));
+            enemy.StateMachine.ChangeState(new AttackState(enemy));
         }
         else if (enemy.DistanceToTarget() >= 10f)
         {
-            enemy.stateMachine.ChangeState(new IdleState(enemy));
+            enemy.StateMachine.ChangeState(new IdleState(enemy));
         }
     }
 }
@@ -82,7 +82,7 @@ public class AttackState : IState
     public void Enter()
     {
         Debug.Log("Attack");
-        enemy.spriteRenderer.color = Color.red;
+        enemy.SpriteRenderer.color = Color.red;
     }
     
     public void Update()
@@ -92,16 +92,16 @@ public class AttackState : IState
 
         if (enemy.HealthManager.health <= 0)
         {
-            enemy.stateMachine.ChangeState(new DeathState(enemy));
+            enemy.StateMachine.ChangeState(new DeathState(enemy));
         }
         
         if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
-            enemy.stateMachine.ChangeState(new ChaseState(enemy));
+            enemy.StateMachine.ChangeState(new ChaseState(enemy));
         }
         else if (enemy.DistanceToTarget() >= 10f)
         {
-            enemy.stateMachine.ChangeState(new IdleState(enemy));
+            enemy.StateMachine.ChangeState(new IdleState(enemy));
         }
     }
 }
