@@ -124,6 +124,5 @@ public class DeathState : IState
     {
         enemy.Dies();
     }
-
 }
 

@@ -8,7 +8,7 @@ public class Enemy : MonoBehaviour
     public SpriteRenderer spriteRenderer { get; private set; }
     
     public Transform target;
-
+    
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
@@ -24,6 +24,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileLifetime = 2f;
 
     private ObjectPool<GameObject> bulletPool;
+    
+    [SerializeField] 
+    private GameObject spriteExplosionPrefab;
 
     
     private void Start()
@@ -37,7 +40,8 @@ public class Enemy : MonoBehaviour
             createFunc: () =>
             {
                 GameObject obj = Instantiate(bulletPrefab);
-                PlayerProjectile proj = obj.GetComponent<PlayerProjectile>();
+                
+                EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
                 if (proj)
                 {
                     proj.BulletPool = bulletPool;
@@ -47,12 +51,10 @@ public class Enemy : MonoBehaviour
             },
             actionOnGet: (obj) =>
             {
-                obj.transform.position = firePoint.position;
-                obj.transform.rotation = firePoint.rotation;
                 obj.SetActive(true);
             },
             actionOnRelease: (obj) => obj.SetActive(false),
-            actionOnDestroy: (obj) => Destroy(obj),
+            actionOnDestroy: Destroy,
             collectionCheck: false,
             defaultCapacity: 20,
             maxSize: 100
@@ -68,14 +70,21 @@ public class Enemy : MonoBehaviour
     public bool CanSeeTarget() => DistanceToTarget() < 10f;
     public float DistanceToTarget() => target ? Vector3.Distance(transform.position, target.position) : Mathf.Infinity;
 
+    // ReSharper disable Unity.PerformanceAnalysis
     public void Shoot()
     {
         if (bulletPrefab && firePoint && firePoint2)
         {
             if (Time.time >= nextFireTime)
             {
-                GameObject projectile = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-                GameObject projectile2 = Instantiate(bulletPrefab, firePoint2.position, firePoint2.rotation);
+                GameObject projectile = bulletPool.Get();
+                GameObject projectile2 = bulletPool.Get();
+                
+                projectile.transform.position = firePoint.position;
+                projectile.transform.rotation = firePoint.rotation;
+                
+                projectile2.transform.position = firePoint2.position;
+                projectile2.transform.rotation = firePoint2.rotation;
                 
                 Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
                 Rigidbody2D rb2 = projectile2.GetComponent<Rigidbody2D>();
@@ -83,12 +92,11 @@ public class Enemy : MonoBehaviour
                 if (rb && rb2)
                 {
                     rb.linearVelocity = -firePoint.up * projectileSpeed;
-                    rb2.linearVelocity = -firePoint.up * projectileSpeed;
+                    
+                    rb2.linearVelocity = -firePoint2.up * projectileSpeed;
                 }
 
                 nextFireTime = Time.time + 1f / fireRate;
-       
-                bulletPrefab.transform.position = Vector3.MoveTowards(bulletPrefab.transform.position, target.position, projectileSpeed * Time.deltaTime);
 
                 StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
                 StartCoroutine(ReleaseAfterTime(projectile2, projectileLifetime));
@@ -115,6 +123,10 @@ public class Enemy : MonoBehaviour
 
     public void Dies()
     {
+        if (spriteExplosionPrefab)
+        {
+            Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
+        }
         Destroy(gameObject);
     }
 }
