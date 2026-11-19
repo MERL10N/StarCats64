@@ -2359,7 +2359,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b330ca8448a0f1f47b7014f61357b912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 0
+  speed: 2
 --- !u!114 &1416665272
 MonoBehaviour:
   m_ObjectHideFlags: 0
