@@ -440,7 +440,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -442, y: 441.79}
+  m_AnchoredPosition: {x: -442.00006, y: 441.79}
   m_SizeDelta: {x: -1447.48, y: -1018.9}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &64144802
@@ -2986,7 +2986,7 @@ PrefabInstance:
       objectReference: {fileID: 1416665270}
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: fireRate
-      value: 0.4
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: firePoint
