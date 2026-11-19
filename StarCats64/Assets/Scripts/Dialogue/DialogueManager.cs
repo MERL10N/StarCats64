@@ -35,6 +35,7 @@ public class DialogueManager : MonoBehaviour
     public TextAsset dialogueTextAsset;
     private UnityEvent PauseEvent;
     private UnityEvent ResumeEvent;
+    private float timer;
 
     void Start()
     {
@@ -47,14 +48,18 @@ public class DialogueManager : MonoBehaviour
 
         startDialogue(dialogueTextAsset);
         next = InputSystem.actions.FindAction("Jump");
+        timer = 5f;
+        
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (next.WasPressedThisFrame())
+        timer -= Time.deltaTime;
+        if (timer <= 0f)
         {
             StepDialogue();
+            timer = 5f;
         }
     }
 
