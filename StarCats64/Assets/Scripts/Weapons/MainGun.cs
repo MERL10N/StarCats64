@@ -15,7 +15,7 @@ public class MainGun : Weapon
    private float projectileSpeed = 15f;
 
    [SerializeField] 
-   private float projectileLifetime = 2f;
+   private float projectileLifetime = 1f;
    
    [SerializeField]
    private InputAction fireMachineGun;
