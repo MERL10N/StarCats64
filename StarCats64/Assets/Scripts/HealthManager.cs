@@ -18,7 +18,6 @@ public class HealthManager : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        Debug.Log("Health: " + health);
         health -= damage;
         if (health < 0) health = 0;
     }

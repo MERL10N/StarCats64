@@ -4,12 +4,12 @@ using UnityEngine.InputSystem;
 public class ShipMovement : MonoBehaviour
 {
     InputAction move;
-    public float speed;
+    [SerializeField]
+    private float speed = 3;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         move = InputSystem.actions.FindAction("Move");
-        speed = 2.2f;
     }
 
     // Update is called once per frame

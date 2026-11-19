@@ -63,14 +63,10 @@ public class RocketLauncher : Weapon
         {
             rb.linearVelocity = firePoint.up * projectileSpeed;
         }
-        Debug.Log("Pew!");
         
         StartCoroutine(ExplodeRoutine(projectile, projectileLifetime));
     }
-
-    protected override void DoDamage(int damage)
-    {
-    }
+    
     
     private IEnumerator ExplodeRoutine(GameObject rocket, float delay)
     {
