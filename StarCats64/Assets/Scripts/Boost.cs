@@ -36,7 +36,6 @@ public abstract class Boost : MonoBehaviour
     protected void onPauseTrigger()
     {
         gameObject.SetActive(false);
-        Debug.Log("meow");
     }
 
     protected void onResumeTrigger()
