@@ -93,7 +93,6 @@ public class Enemy : MonoBehaviour
 
     private void onPauseTrigger()
     {
-        Debug.Log("meow");
         gameObject.SetActive(false);
     }
 
