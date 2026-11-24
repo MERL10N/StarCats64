@@ -14,12 +14,6 @@ public class Enemy : MonoBehaviour
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
-    private ReferenceManager referenceManager;
-    private UnityEvent PauseEvent;
-    private UnityEvent ResumeEvent;
-
-
-
     public HealthManager HealthManager { get; private set; }
         
     [Header("Shooting")]
@@ -39,11 +33,6 @@ public class Enemy : MonoBehaviour
     
     private void Start()
     {
-        referenceManager = ReferenceManager.Instance;
-        PauseEvent = referenceManager.PauseManager.pausedEvent;
-        ResumeEvent = referenceManager.PauseManager.resumedEvent;
-        PauseEvent.AddListener(onPauseTrigger);
-        ResumeEvent.AddListener(onResumeTrigger);
 
         SpriteRenderer = GetComponent<SpriteRenderer>();
         StateMachine = gameObject.AddComponent<StateMachine>();
@@ -133,17 +122,6 @@ public class Enemy : MonoBehaviour
         Vector3 direction = target.position - transform.position;
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
-    }
-
-    private void onPauseTrigger()
-    {
-        gameObject.SetActive(false);
-    }
-
-    private void onResumeTrigger()
-    {
-        gameObject.SetActive(true);
-
     }
 
     public void Dies()

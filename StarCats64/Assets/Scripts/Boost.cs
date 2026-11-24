@@ -4,16 +4,10 @@ using UnityEngine.Events;
 public abstract class Boost : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private ReferenceManager referenceManager;
-    private UnityEvent PauseEvent;
-    private UnityEvent ResumeEvent;
+   
     void Start()
     {
-        referenceManager = ReferenceManager.Instance;
-        PauseEvent = referenceManager.PauseManager.pausedEvent;
-        ResumeEvent = referenceManager.PauseManager.resumedEvent;
-        PauseEvent.AddListener(onPauseTrigger);
-        ResumeEvent.AddListener(onResumeTrigger);
+        
     }
     public abstract void Trigger();
 
@@ -33,13 +27,4 @@ public abstract class Boost : MonoBehaviour
         Destroy(gameObject);
     }
 
-    protected void onPauseTrigger()
-    {
-        gameObject.SetActive(false);
-    }
-
-    protected void onResumeTrigger()
-    {
-        gameObject.SetActive(true);
-    }
 }
