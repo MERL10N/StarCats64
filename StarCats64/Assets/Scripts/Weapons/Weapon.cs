@@ -26,10 +26,6 @@ public abstract class Weapon : MonoBehaviour
 
             FireWeapon();
         }
-        else
-        {
-            Debug.Log("Out of ammo!");
-        }
     }
     protected abstract void FireWeapon();
 }

@@ -63,8 +63,7 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        StateMachine.Update();
-        Debug.Log("Enemy Health: " + HealthManager.health);
+        StateMachine.Start();
     }
 
     public bool CanSeeTarget() => DistanceToTarget() < 10f;

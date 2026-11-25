@@ -11,7 +11,6 @@ public class IdleState : IState
 
     public void Enter()
     {
-        Debug.Log("Idle");
         enemy.SpriteRenderer.color = Color.green;
     }
     
@@ -38,7 +37,6 @@ public class ChaseState : IState
     }
     public void Enter()
     {
-        Debug.Log("Chase");
         enemy.SpriteRenderer.color = Color.yellow;
     }
     
@@ -81,7 +79,6 @@ public class AttackState : IState
     }
     public void Enter()
     {
-        Debug.Log("Attack");
         enemy.SpriteRenderer.color = Color.red;
     }
     
@@ -117,7 +114,6 @@ public class DeathState : IState
 
     public void Enter()
     {
-        Debug.Log("Death");
     }
 
     public void Update()

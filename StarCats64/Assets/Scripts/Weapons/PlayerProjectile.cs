@@ -8,7 +8,6 @@ public class PlayerProjectile : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            Debug.Log("Bullet hit enemy");
             if (BulletPool != null)
             {
                 BulletPool.Release(gameObject);
