@@ -15,10 +15,10 @@ public class Enemy : MonoBehaviour
     public float angleOfRotation = 30f;
 
     public HealthManager HealthManager { get; private set; }
-    private ReferenceManager referenceManager;
-    private ScoreManager scoreManager;
 
     public IObjectPool<GameObject> EnemyPool;
+    private ReferenceManager referenceManager;
+    private ScoreManager scoreManager;
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
