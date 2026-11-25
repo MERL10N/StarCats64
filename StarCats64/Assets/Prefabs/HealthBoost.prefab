@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5936311324227979289}
   - component: {fileID: 9051630708743786472}
   - component: {fileID: 5335959477371520903}
+  - component: {fileID: 7812181493073694798}
   m_Layer: 0
   m_Name: HealthBoost
   m_TagString: Untagged
@@ -143,3 +144,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBoost
   ship: {fileID: 0}
+--- !u!114 &7812181493073694798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1814446709263950262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edc070755c4595544bde72aa19df6fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseListener
