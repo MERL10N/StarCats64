@@ -15,6 +15,8 @@ public class Enemy : MonoBehaviour
     public float angleOfRotation = 30f;
 
     public HealthManager HealthManager { get; private set; }
+
+    public IObjectPool<GameObject> EnemyPool;
     private ReferenceManager referenceManager;
     private ScoreManager scoreManager;
         
@@ -32,6 +34,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] 
     private GameObject spriteExplosionPrefab;
 
+    public void SetPool(ObjectPool<GameObject> pool)
+    {
+        bulletPool = pool;
+    }
     
     private void Start()
     {
@@ -50,7 +56,7 @@ public class Enemy : MonoBehaviour
                 EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
                 if (proj)
                 {
-                    proj.BulletPool = bulletPool;
+                    proj.bulletPool = bulletPool;
                 }
 
                 return obj;
@@ -134,8 +140,15 @@ public class Enemy : MonoBehaviour
         {
             Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
         }
-        Destroy(gameObject);
 
-        
+        if (EnemyPool != null)
+        {
+            EnemyPool.Release(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+       
     }
 }

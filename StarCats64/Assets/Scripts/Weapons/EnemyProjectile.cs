@@ -3,14 +3,14 @@ using UnityEngine.Pool;
 
 public class EnemyProjectile : MonoBehaviour
 {
-    public IObjectPool<GameObject> BulletPool { get; set; }
+    public IObjectPool<GameObject> bulletPool { get; set; }
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            if (BulletPool != null)
+            if (bulletPool != null)
             {
-                BulletPool.Release(gameObject);
+                bulletPool.Release(gameObject);
             }
             else
             {
