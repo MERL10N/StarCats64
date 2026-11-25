@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
+/*
 public class IdleState : IState
 {
     private readonly Enemy enemy;
@@ -26,7 +27,7 @@ public class IdleState : IState
         }
     }
 }
-
+*/
 public class ChaseState : IState
 {
     private readonly Enemy enemy;
@@ -61,10 +62,6 @@ public class ChaseState : IState
         {
             enemy.StateMachine.ChangeState(new AttackState(enemy));
         }
-        else if (enemy.DistanceToTarget() >= 10f)
-        {
-            enemy.StateMachine.ChangeState(new IdleState(enemy));
-        }
     }
 }
 
@@ -92,13 +89,9 @@ public class AttackState : IState
             enemy.StateMachine.ChangeState(new DeathState(enemy));
         }
         
-        if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
+        if (enemy.DistanceToTarget() > 5f)
         {
             enemy.StateMachine.ChangeState(new ChaseState(enemy));
-        }
-        else if (enemy.DistanceToTarget() >= 10f)
-        {
-            enemy.StateMachine.ChangeState(new IdleState(enemy));
         }
     }
 }
