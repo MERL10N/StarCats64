@@ -10,7 +10,7 @@ public class ChaseState : IState
     }
     public void Enter()
     {
-        enemy.spriteRenderer.color = Color.yellow;
+        //enemy.spriteRenderer.color = Color.yellow;
     }
     
     public void Update()
@@ -48,7 +48,7 @@ public class AttackState : IState
     }
     public void Enter()
     {
-        enemy.spriteRenderer.color = Color.red;
+        //enemy.spriteRenderer.color = Color.red;
     }
     
     public void Update()
