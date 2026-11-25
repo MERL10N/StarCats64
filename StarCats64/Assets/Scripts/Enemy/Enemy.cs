@@ -15,6 +15,8 @@ public class Enemy : MonoBehaviour
     public float angleOfRotation = 30f;
 
     public HealthManager HealthManager { get; private set; }
+    
+    public ObjectPool<GameObject> EnemyPool { get; set; }
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
