@@ -3321,6 +3321,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edc070755c4595544bde72aa19df6fc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseListener
+--- !u!114 &1551009980094636347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1551009980094636337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004af69c8b11cf24588aff10fb52a3fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageBoost
+  bullet: {fileID: 3634852451069270879, guid: 5ae586d082f6c46a7aca2a1342dced18, type: 3}
 --- !u!1001 &2748578065439133263
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3449,13 +3462,17 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8499947063427457158, guid: 908891885999bb549971970c011a5046, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5799475117414949689, guid: 908891885999bb549971970c011a5046, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1551009980094636342}
+    - targetCorrespondingSourceObject: {fileID: 5799475117414949689, guid: 908891885999bb549971970c011a5046, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1551009980094636347}
   m_SourcePrefab: {fileID: 100100000, guid: 908891885999bb549971970c011a5046, type: 3}
 --- !u!1001 &5633616555607209386
 PrefabInstance:
