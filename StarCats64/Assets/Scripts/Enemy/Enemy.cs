@@ -15,6 +15,8 @@ public class Enemy : MonoBehaviour
     public float angleOfRotation = 30f;
 
     public HealthManager HealthManager { get; private set; }
+    private ReferenceManager referenceManager;
+    private ScoreManager scoreManager;
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
@@ -33,7 +35,8 @@ public class Enemy : MonoBehaviour
     
     private void Start()
     {
-
+        referenceManager = ReferenceManager.Instance;
+        scoreManager = referenceManager.ScoreManager;
         SpriteRenderer = GetComponent<SpriteRenderer>();
         StateMachine = gameObject.AddComponent<StateMachine>();
         StateMachine.ChangeState(new ChaseState(this));
@@ -125,10 +128,14 @@ public class Enemy : MonoBehaviour
 
     public void Dies()
     {
+        scoreManager.AddScore(10);
+
         if (spriteExplosionPrefab)
         {
             Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
         }
         Destroy(gameObject);
+
+        
     }
 }
