@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Pool;
 
@@ -11,6 +12,19 @@ public abstract class Weapon : MonoBehaviour
     
     
     private float nextFireTime = 0f;
+
+    private ReferenceManager referenceManager;
+    private UnityEvent PauseEvent;
+    private UnityEvent ResumeEvent;
+
+    void Start()
+    {
+        referenceManager = ReferenceManager.Instance;
+        PauseEvent = referenceManager.PauseManager.pausedEvent;
+        ResumeEvent = referenceManager.PauseManager.resumedEvent;
+        PauseEvent.AddListener(onPauseTrigger);
+        ResumeEvent.AddListener(onResumeTrigger);
+    }
 
     // ReSharper disable Unity.PerformanceAnalysis
     protected void Fire()
@@ -28,6 +42,16 @@ public abstract class Weapon : MonoBehaviour
         }
     }
     protected abstract void FireWeapon();
+
+    protected void onPauseTrigger()
+    {
+        gameObject.SetActive(false);
+    }
+
+    protected void onResumeTrigger()
+    {
+        gameObject.SetActive(true);
+    }
 }
 
 

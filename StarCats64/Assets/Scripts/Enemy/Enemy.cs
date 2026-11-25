@@ -1,5 +1,7 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.AI;
 using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
@@ -31,6 +33,7 @@ public class Enemy : MonoBehaviour
     
     private void Start()
     {
+
         SpriteRenderer = GetComponent<SpriteRenderer>();
         StateMachine = gameObject.AddComponent<StateMachine>();
         StateMachine.ChangeState(new IdleState(this));
