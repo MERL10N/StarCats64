@@ -36,7 +36,7 @@ public class Enemy : MonoBehaviour
 
         SpriteRenderer = GetComponent<SpriteRenderer>();
         StateMachine = gameObject.AddComponent<StateMachine>();
-        StateMachine.ChangeState(new IdleState(this));
+        StateMachine.ChangeState(new ChaseState(this));
         HealthManager = GetComponent<HealthManager>();
         
         bulletPool = new ObjectPool<GameObject>(
