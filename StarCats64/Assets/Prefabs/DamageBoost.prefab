@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 3358939215108061205}
   - component: {fileID: 8948456037520411661}
   - component: {fileID: 2920803113712887392}
-  - component: {fileID: 8499947063427457158}
+  - component: {fileID: 449059189464717407}
+  - component: {fileID: 6967035751974207449}
   m_Layer: 0
   m_Name: DamageBoost
   m_TagString: Untagged
@@ -130,16 +131,28 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.0353827, y: 0.14223413}
   m_Radius: 9.094311
---- !u!114 &8499947063427457158
+--- !u!114 &449059189464717407
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5799475117414949689}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 46fd614ceb0468d43a4dbcf787a46d3e, type: 3}
+  m_Script: {fileID: 11500000, guid: edc070755c4595544bde72aa19df6fc9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpeedBoost
-  ship: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::PauseListener
+--- !u!114 &6967035751974207449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5799475117414949689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004af69c8b11cf24588aff10fb52a3fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageBoost
+  bullet: {fileID: 3634852451069270879, guid: 5ae586d082f6c46a7aca2a1342dced18, type: 3}
