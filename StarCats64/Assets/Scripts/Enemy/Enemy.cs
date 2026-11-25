@@ -1,22 +1,20 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.AI;
 using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
-    public StateMachine StateMachine { get; private set; }
-    public SpriteRenderer SpriteRenderer { get; private set; }
+    public StateMachine stateMachine { get; private set; }
+    public SpriteRenderer spriteRenderer { get; private set; }
     
     public Transform target;
     
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
-    public HealthManager HealthManager { get; private set; }
+    public HealthManager healthManager { get; private set; }
 
-    public IObjectPool<GameObject> EnemyPool;
+    public IObjectPool<GameObject> enemyPool;
     private ReferenceManager referenceManager;
     private ScoreManager scoreManager;
         
@@ -43,10 +41,10 @@ public class Enemy : MonoBehaviour
     {
         referenceManager = ReferenceManager.Instance;
         scoreManager = referenceManager.ScoreManager;
-        SpriteRenderer = GetComponent<SpriteRenderer>();
-        StateMachine = gameObject.AddComponent<StateMachine>();
-        StateMachine.ChangeState(new ChaseState(this));
-        HealthManager = GetComponent<HealthManager>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        stateMachine = gameObject.AddComponent<StateMachine>();
+        stateMachine.ChangeState(new ChaseState(this));
+        healthManager = GetComponent<HealthManager>();
         
         bulletPool = new ObjectPool<GameObject>(
             createFunc: () =>
@@ -75,7 +73,7 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        StateMachine.Start();
+        stateMachine.Start();
     }
 
     public bool CanSeeTarget() => DistanceToTarget() < 10f;
@@ -118,7 +116,7 @@ public class Enemy : MonoBehaviour
     private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
     {
         yield return new WaitForSeconds(time);
-        if (projectile.activeSelf)
+        if (projectile.activeSelf && bulletPool != null)
         {
             bulletPool.Release(projectile);
         }
@@ -141,9 +139,9 @@ public class Enemy : MonoBehaviour
             Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
         }
 
-        if (EnemyPool != null)
+        if (enemyPool != null)
         {
-            EnemyPool.Release(gameObject);
+            enemyPool.Release(gameObject);
         }
         else
         {

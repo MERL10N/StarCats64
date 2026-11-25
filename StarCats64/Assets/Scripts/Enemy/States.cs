@@ -10,7 +10,7 @@ public class ChaseState : IState
     }
     public void Enter()
     {
-        enemy.SpriteRenderer.color = Color.yellow;
+        enemy.spriteRenderer.color = Color.yellow;
     }
     
     public void Update()
@@ -25,14 +25,14 @@ public class ChaseState : IState
             
         }
 
-        if (enemy.HealthManager.health <= 0)
+        if (enemy.healthManager.health <= 0)
         {
-            enemy.StateMachine.ChangeState(new DeathState(enemy));
+            enemy.stateMachine.ChangeState(new DeathState(enemy));
         }
 
         if (enemy.DistanceToTarget() <= 5f)
         {
-            enemy.StateMachine.ChangeState(new AttackState(enemy));
+            enemy.stateMachine.ChangeState(new AttackState(enemy));
         }
     }
 }
@@ -48,7 +48,7 @@ public class AttackState : IState
     }
     public void Enter()
     {
-        enemy.SpriteRenderer.color = Color.red;
+        enemy.spriteRenderer.color = Color.red;
     }
     
     public void Update()
@@ -56,14 +56,14 @@ public class AttackState : IState
         enemy.FaceTarget();
         enemy.Shoot();
 
-        if (enemy.HealthManager.health <= 0)
+        if (enemy.healthManager.health <= 0)
         {
-            enemy.StateMachine.ChangeState(new DeathState(enemy));
+            enemy.stateMachine.ChangeState(new DeathState(enemy));
         }
         
         if (enemy.DistanceToTarget() > 5f)
         {
-            enemy.StateMachine.ChangeState(new ChaseState(enemy));
+            enemy.stateMachine.ChangeState(new ChaseState(enemy));
         }
     }
 }
