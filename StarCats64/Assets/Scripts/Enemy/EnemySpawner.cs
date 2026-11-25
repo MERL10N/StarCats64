@@ -19,11 +19,7 @@ public class EnemySpawner : MonoBehaviour
             createFunc: () =>
             {
                 GameObject newEnemy = Instantiate(enemyPrefab);
-                Enemy enemy = newEnemy.GetComponent<Enemy>();
-                if (enemy)
-                {
-                    enemy.EnemyPool = enemyPool;
-                }
+                newEnemy.GetComponent<Enemy>().SetPool(enemyPool);
 
                 return newEnemy;
             },
@@ -32,8 +28,8 @@ public class EnemySpawner : MonoBehaviour
                 newEnemy.SetActive(true);
             },
             actionOnRelease: (newEnemy) => newEnemy.SetActive(false),
-            actionOnDestroy: (newEnemy) => Destroy(newEnemy),
-            collectionCheck: true,
+            actionOnDestroy: Destroy,
+            collectionCheck: false,
             defaultCapacity: 10,
             maxSize: 50
 
