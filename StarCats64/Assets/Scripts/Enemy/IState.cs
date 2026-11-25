@@ -1,8 +1,5 @@
-using UnityEngine;
-
-public abstract class IState
+public interface IState
 {
-    public abstract void Enter();
-    public abstract void Update();
-    public abstract void Exit();
+    public void Enter();
+    public void Update();
 }

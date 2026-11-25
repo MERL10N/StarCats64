@@ -1,62 +1,117 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
+/*
 public class IdleState : IState
 {
     private readonly Enemy enemy;
-    public override void Enter()
+    public IdleState(Enemy enemy)
     {
-        Debug.Log("Idle");
+        this.enemy = enemy;
     }
 
-    public override void Update()
+    public void Enter()
     {
-        if (enemy.CanSeeTarget())
+        enemy.SpriteRenderer.color = Color.green;
+    }
+    
+    public void Update()
+    {
+        if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
         {
-            enemy.stateMachine.ChangeState(new ChaseState());
+            enemy.StateMachine.ChangeState(new ChaseState(enemy));
+        }
+        else if (enemy.DistanceToTarget() < 5f)
+        {
+            enemy.StateMachine.ChangeState(new AttackState(enemy));
         }
     }
-    public override void Exit()
-    {
-    
-    }
 }
-
+*/
 public class ChaseState : IState
 {
     private readonly Enemy enemy;
-    public override void Enter()
-    {
-        Debug.Log("Attack");
-    }
 
-    public override void Update()
+    public ChaseState(Enemy enemy)
     {
-        if (enemy.DistanceToTarget() < 5f)
-        {
-            enemy.stateMachine.ChangeState(new AttackState());
-        }
+        this.enemy = enemy;
     }
-    public override void Exit()
+    public void Enter()
     {
+        enemy.SpriteRenderer.color = Color.yellow;
+    }
     
+    public void Update()
+    {
+        enemy.FaceTarget();
+        if (enemy.target)
+        {
+            enemy.transform.position = Vector3.MoveTowards(
+                enemy.transform.position,
+                       enemy.target.position, 
+                enemy.moveSpeed * Time.deltaTime);
+            
+        }
+
+        if (enemy.HealthManager.health <= 0)
+        {
+            enemy.StateMachine.ChangeState(new DeathState(enemy));
+        }
+
+        if (enemy.DistanceToTarget() <= 5f)
+        {
+            enemy.StateMachine.ChangeState(new AttackState(enemy));
+        }
     }
 }
 
 
 public class AttackState : IState
 {
-    public override void Enter()
+    private readonly Enemy enemy;
+
+    public AttackState(Enemy enemy)
     {
-        Debug.Log("Attack");
+        this.enemy = enemy;
+    }
+    public void Enter()
+    {
+        enemy.SpriteRenderer.color = Color.red;
+    }
+    
+    public void Update()
+    {
+        enemy.FaceTarget();
+        enemy.Shoot();
+
+        if (enemy.HealthManager.health <= 0)
+        {
+            enemy.StateMachine.ChangeState(new DeathState(enemy));
+        }
+        
+        if (enemy.DistanceToTarget() > 5f)
+        {
+            enemy.StateMachine.ChangeState(new ChaseState(enemy));
+        }
+    }
+}
+
+public class DeathState : IState 
+{
+    private readonly Enemy enemy;
+
+    public DeathState(Enemy enemy)
+    {
+        this.enemy = enemy;
     }
 
-    public override void Update()
+    public void Enter()
     {
-    
     }
-    public override void Exit()
+
+    public void Update()
     {
-    
+        enemy.Dies();
     }
 }
 
