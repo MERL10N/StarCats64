@@ -2443,7 +2443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b330ca8448a0f1f47b7014f61357b912, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 2
+  speed: 5
 --- !u!114 &1416665272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2952,7 +2952,7 @@ MonoBehaviour:
   PauseManager: {fileID: 305855000}
   BoostManager: {fileID: 1336600028}
   ScoreManager: {fileID: 1548750117}
-  HealthManager: {fileID: 0}
+  HealthManager: {fileID: 1416665272}
 --- !u!1 &2030245008
 GameObject:
   m_ObjectHideFlags: 0
