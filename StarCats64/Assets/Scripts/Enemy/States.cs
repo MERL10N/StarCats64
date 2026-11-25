@@ -1,33 +1,5 @@
 using UnityEngine;
-using UnityEngine.Pool;
 
-/*
-public class IdleState : IState
-{
-    private readonly Enemy enemy;
-    public IdleState(Enemy enemy)
-    {
-        this.enemy = enemy;
-    }
-
-    public void Enter()
-    {
-        enemy.SpriteRenderer.color = Color.green;
-    }
-    
-    public void Update()
-    {
-        if (enemy.DistanceToTarget() > 5f && enemy.DistanceToTarget() < 10f)
-        {
-            enemy.StateMachine.ChangeState(new ChaseState(enemy));
-        }
-        else if (enemy.DistanceToTarget() < 5f)
-        {
-            enemy.StateMachine.ChangeState(new AttackState(enemy));
-        }
-    }
-}
-*/
 public class ChaseState : IState
 {
     private readonly Enemy enemy;
