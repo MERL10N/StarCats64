@@ -2365,6 +2365,7 @@ MonoBehaviour:
   healthBoost: {fileID: 648274672}
   speedBoost: {fileID: 1193134367121629796}
   dmgBoost: {fileID: 1551009980094636337}
+  interval: 2
 --- !u!114 &1336600029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2826,7 +2827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   health: 10
-  maxHealth: 50
+  maxHealth: 100
 --- !u!70 &1416665273
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

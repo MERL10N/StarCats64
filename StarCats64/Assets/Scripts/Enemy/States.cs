@@ -25,7 +25,7 @@ public class ChaseState : IState
             
         }
 
-        if (enemy.HealthManager.health <= 0)
+        if (enemy.HealthManager.GetHealth() <= 0)
         {
             enemy.StateMachine.ChangeState(new DeathState(enemy));
         }
@@ -56,7 +56,7 @@ public class AttackState : IState
         enemy.FaceTarget();
         enemy.Shoot();
 
-        if (enemy.HealthManager.health <= 0)
+        if (enemy.HealthManager.GetHealth() <= 0)
         {
             enemy.StateMachine.ChangeState(new DeathState(enemy));
         }
