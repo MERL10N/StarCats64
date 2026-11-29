@@ -14,9 +14,11 @@ public class Enemy : MonoBehaviour
 
     public HealthManager healthManager { get; private set; }
 
-    public IObjectPool<GameObject> enemyPool;
-    private ReferenceManager referenceManager;
-    private ScoreManager scoreManager;
+    public IObjectPool<GameObject>  enemyPool;
+    private ReferenceManager        referenceManager;
+    private ScoreManager            scoreManager;
+    private EnemySpawner            spawner;
+    private bool                    hasBeenReleased;
         
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
@@ -34,17 +36,27 @@ public class Enemy : MonoBehaviour
 
     public void SetPool(ObjectPool<GameObject> pool)
     {
-        bulletPool = pool;
+        enemyPool = pool;
     }
-    
+    public void SetSpawner(EnemySpawner enemySpawner)
+    {
+        spawner = enemySpawner;
+    }
+
+
+    private void OnEnable()
+    {
+        hasBeenReleased = false;
+        stateMachine = gameObject.AddComponent<StateMachine>();
+        stateMachine.ChangeState(new ChaseState(this));
+        healthManager ??= GetComponent<HealthManager>();
+        healthManager?.SetHealth(50);
+    }
     private void Start()
     {
         referenceManager = ReferenceManager.Instance;
         scoreManager = referenceManager.ScoreManager;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        stateMachine = gameObject.AddComponent<StateMachine>();
-        stateMachine.ChangeState(new ChaseState(this));
-        healthManager = GetComponent<HealthManager>();
         
         bulletPool = new ObjectPool<GameObject>(
             createFunc: () =>
@@ -132,6 +144,13 @@ public class Enemy : MonoBehaviour
 
     public void Dies()
     {
+        if (hasBeenReleased)
+            return;
+        
+        hasBeenReleased = true;
+        
+        spawner?.NotifyEnemyCleared();
+        
         scoreManager.AddScore(10);
 
         if (spriteExplosionPrefab)
