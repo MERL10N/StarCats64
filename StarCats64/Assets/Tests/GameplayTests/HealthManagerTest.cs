@@ -97,7 +97,7 @@ public class HealthManagerTest
         healthManager.SetHealth(amount);
 
         // Assert
-        Assert.AreEqual(expectedHealth, healthManager.health);
+        Assert.AreEqual(expectedHealth, healthManager.GetHealth());
     }
 
     // Get Health Test
@@ -106,7 +106,7 @@ public class HealthManagerTest
     public void GetHealth_ReturnsCurrentHealth()
     {
         // Arrange
-        healthManager.health = 30;
+        healthManager.SetHealth(30);
 
         // Act
         int result = healthManager.GetHealth();
@@ -124,6 +124,6 @@ public class HealthManagerTest
         healthManager.SetMaxHealth(100);
 
         // Assert
-        Assert.AreEqual(100, healthManager.maxHealth);
+        Assert.AreEqual(100, healthManager.GetHealth());
     }
 }
