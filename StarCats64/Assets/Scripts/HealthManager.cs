@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class HealthManager : MonoBehaviour
 {
-    public int health;
-    public int maxHealth;
+    [SerializeField] int health;
+    [SerializeField] int maxHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        maxHealth = 50;
         health = maxHealth;
     }
 
@@ -45,6 +44,10 @@ public class HealthManager : MonoBehaviour
         else if (health < 0) health = 0;
     }
 
+    public int GetMaxHealth()
+    {
+        return maxHealth;
+    }
     public void SetMaxHealth(int amt)
     {
         maxHealth = amt;
