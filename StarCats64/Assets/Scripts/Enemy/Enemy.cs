@@ -138,19 +138,7 @@ public class Enemy : MonoBehaviour
                 }
 
                 nextFireTime = Time.time + 1f / fireRate;
-
-                StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
-                StartCoroutine(ReleaseAfterTime(projectile2, projectileLifetime));
             }
-        }
-    }
-
-    private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
-    {
-        yield return new WaitForSeconds(time);
-        if (projectile.activeSelf && bulletPool != null)
-        {
-            bulletPool.Release(projectile);
         }
     }
 
