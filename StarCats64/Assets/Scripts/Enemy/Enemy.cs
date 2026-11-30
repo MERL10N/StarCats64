@@ -30,7 +30,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float projectileLifetime = 2f;
 
-    private ObjectPool<GameObject> bulletPool;
+    private static ObjectPool<EnemyProjectile> sharedBulletPool;
 
     [SerializeField]
     private GameObject spriteExplosionPrefab;
@@ -85,24 +85,24 @@ public class Enemy : MonoBehaviour
             scoreManager = referenceManager.ScoreManager;
         }
 
-        bulletPool = new ObjectPool<GameObject>(
-            createFunc: () =>
-            {
-                GameObject obj = Instantiate(bulletPrefab);
-                EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
-                if (proj)
+        if (sharedBulletPool == null)
+        {
+            sharedBulletPool = new ObjectPool<EnemyProjectile>(
+                createFunc: () =>
                 {
-                    proj.bulletPool = bulletPool;
-                }
-                return obj;
-            },
-            actionOnGet: (obj) => obj.SetActive(true),
-            actionOnRelease: (obj) => obj.SetActive(false),
-            actionOnDestroy: Destroy,
-            collectionCheck: false,
-            defaultCapacity: 20,
-            maxSize: 100
-        );
+                    GameObject obj = Instantiate(bulletPrefab);
+                    EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
+                    proj.bulletPool = sharedBulletPool;
+                    return proj;
+                },
+                actionOnGet: null, 
+                actionOnRelease: (proj) => proj.gameObject.SetActive(false),
+                actionOnDestroy: (proj) => Destroy(proj.gameObject),
+                collectionCheck: true,
+                defaultCapacity: 50,
+                maxSize: 200
+            );
+        }
     }
 
     private void Update()
@@ -115,30 +115,17 @@ public class Enemy : MonoBehaviour
 
     public void Shoot()
     {
-        if (bulletPrefab && firePoint && firePoint2)
+        if (bulletPrefab && firePoint && firePoint2 && Time.time >= nextFireTime)
         {
-            if (Time.time >= nextFireTime)
-            {
-                GameObject projectile = bulletPool.Get();
-                GameObject projectile2 = bulletPool.Get();
+            EnemyProjectile p1 = sharedBulletPool.Get();
+            p1.bulletPool = sharedBulletPool;
+            p1.Launch(firePoint.position, firePoint.rotation, -firePoint.up * projectileSpeed, projectileLifetime);
 
-                projectile.transform.position = firePoint.position;
-                projectile.transform.rotation = firePoint.rotation;
+            EnemyProjectile p2 = sharedBulletPool.Get();
+            p2.bulletPool = sharedBulletPool;
+            p2.Launch(firePoint2.position, firePoint2.rotation, -firePoint2.up * projectileSpeed, projectileLifetime);
 
-                projectile2.transform.position = firePoint2.position;
-                projectile2.transform.rotation = firePoint2.rotation;
-
-                Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-                Rigidbody2D rb2 = projectile2.GetComponent<Rigidbody2D>();
-
-                if (rb && rb2)
-                {
-                    rb.linearVelocity = -firePoint.up * projectileSpeed;
-                    rb2.linearVelocity = -firePoint2.up * projectileSpeed;
-                }
-
-                nextFireTime = Time.time + 1f / fireRate;
-            }
+            nextFireTime = Time.time + 1f / fireRate;
         }
     }
 

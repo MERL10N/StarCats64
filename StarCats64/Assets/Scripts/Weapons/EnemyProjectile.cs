@@ -4,12 +4,33 @@ using UnityEngine.Pool;
 
 public class EnemyProjectile : MonoBehaviour
 {
-    public IObjectPool<GameObject> bulletPool { get; set; }
+    public IObjectPool<EnemyProjectile> bulletPool { get; set; }
     [SerializeField] private float projectileLifetime = 2f;
 
     private Rigidbody2D rb2d;
     private Coroutine despawnRoutine;
     private bool hasBeenReleased;
+    
+    public void Launch(Vector2 position, Quaternion rotation, Vector2 velocity, float lifetime)
+    {
+        transform.SetPositionAndRotation(position, rotation);
+        projectileLifetime = lifetime;
+        hasBeenReleased = false;
+
+        gameObject.SetActive(true); 
+
+        if (rb2d != null)
+        {
+            rb2d.linearVelocity = velocity;
+            rb2d.angularVelocity = 0f;
+        }
+
+        if (despawnRoutine != null)
+            StopCoroutine(despawnRoutine);
+
+        despawnRoutine = StartCoroutine(ReleaseAfterTime());
+    }
+
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
@@ -62,7 +83,7 @@ public class EnemyProjectile : MonoBehaviour
         
         if (bulletPool != null)
         {
-            bulletPool.Release(gameObject);
+            bulletPool.Release(this);
         }
         else
         {
