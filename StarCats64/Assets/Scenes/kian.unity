@@ -3075,7 +3075,7 @@ PrefabInstance:
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: bulletPrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 5736123121715269837, guid: c44026bce55ae436f9beecad1e78206f, type: 3}
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: projectileSpeed
       value: 5
