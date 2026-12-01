@@ -65,7 +65,7 @@ public class HealthBarTest
     {
         // Arrange
         healthManager.SetMaxHealth(maxHealth);
-        healthManager.health = currentHealth;
+        healthManager.SetHealth(currentHealth);
 
         // Act
         InvokeMethod("Update");

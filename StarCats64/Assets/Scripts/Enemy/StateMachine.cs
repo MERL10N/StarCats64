@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class StateMachine : MonoBehaviour
 {
-    private IState CurrentState { get; set; }
+    private IState currentState { get; set; }
 
     public void Start()
     {
-        CurrentState?.Update();
+        currentState?.Update();
     }
 
     public void ChangeState(IState state)
     {
-        CurrentState = state;
-        CurrentState.Enter();
+        currentState = state;
+        currentState.Enter();
     }
     
 }
