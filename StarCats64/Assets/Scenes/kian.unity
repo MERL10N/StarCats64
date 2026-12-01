@@ -435,8 +435,8 @@ MonoBehaviour:
   - enemyType: 2
     enemyPrefab: {fileID: 1642605547}
     initialPoolSize: 20
-  minimumSpawnTime: 3
-  maximumSpawnTime: 4
+  minimumSpawnTime: 5
+  maximumSpawnTime: 8
   timeBetweenWaves: 3
   currentWave: 0
   waveEnemyMultiplier: 10
@@ -3071,6 +3071,10 @@ PrefabInstance:
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: moveSpeed
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
+      propertyPath: bulletPrefab
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8061434168549626356, guid: ffdf00f84f29e4a5996149e1e4a938f9, type: 3}
       propertyPath: projectileSpeed
