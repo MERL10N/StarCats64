@@ -97,7 +97,7 @@ public class Enemy : MonoBehaviour
                 },
                 actionOnGet: null, 
                 actionOnRelease: (proj) => proj.gameObject.SetActive(false),
-                actionOnDestroy: Destroy,
+                actionOnDestroy: DestroyImmediate,
                 collectionCheck: true,
                 defaultCapacity: 50,
                 maxSize: 200
