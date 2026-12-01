@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4405694818141773959}
   - component: {fileID: 8806475321651986718}
   - component: {fileID: -4301517125526169004}
-  - component: {fileID: 8667844272549957783}
+  - component: {fileID: 7659805869504575113}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Untagged
@@ -168,7 +168,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.68, y: 1.55}
   m_EdgeRadius: 0
---- !u!114 &8667844272549957783
+--- !u!114 &7659805869504575113
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -177,6 +177,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5241731233131816039}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c08c240578614697be0257141dc05ef, type: 3}
+  m_Script: {fileID: 11500000, guid: 699eec4b2cb95467bbf163aed4b7a779, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerProjectile
+  m_EditorClassIdentifier: Gameplay::RocketProjectile
+  damage: 100

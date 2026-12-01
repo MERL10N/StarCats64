@@ -44,7 +44,7 @@ public class MainGun : Weapon
                obj.SetActive(true);
            },
            actionOnRelease: (obj) => obj.SetActive(false),
-           actionOnDestroy: (obj) => Destroy(obj),
+           actionOnDestroy: DestroyImmediate,
            collectionCheck: false,
            defaultCapacity: 20,
            maxSize: 100

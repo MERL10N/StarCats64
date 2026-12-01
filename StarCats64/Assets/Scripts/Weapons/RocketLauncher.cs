@@ -31,7 +31,16 @@ public class RocketLauncher : Weapon
     {
         fireRocket = InputSystem.actions.FindAction("FireRocket");
         bulletPool = new ObjectPool<GameObject>(
-            createFunc: () => Instantiate(rocketPrefab),
+            createFunc: () => 
+            {
+                GameObject obj = Instantiate(rocketPrefab);
+                if (obj.TryGetComponent(out RocketProjectile proj))
+                {
+                    proj.rocketPool = bulletPool;
+                    proj.explosionPrefab = spriteExplosionPrefab;
+                }
+                return obj;
+            },
             actionOnGet: (obj) =>
             {
                 obj.transform.position = firePoint.position;
@@ -39,7 +48,7 @@ public class RocketLauncher : Weapon
                 obj.SetActive(true);
             },
             actionOnRelease: (obj) => obj.SetActive(false),
-            actionOnDestroy: (obj) => obj.SetActive(obj),
+            actionOnDestroy: DestroyImmediate,
             collectionCheck: false,
             defaultCapacity: 20,
             maxSize: 100
@@ -72,14 +81,15 @@ public class RocketLauncher : Weapon
     {
         yield return new WaitForSeconds(delay);
 
-        if (!rocket) yield break;
-        if (spriteExplosionPrefab)
+        if (rocket == null || !rocket.activeSelf) 
+            yield break;
+        if (rocket.TryGetComponent(out RocketProjectile proj))
         {
-            Instantiate(spriteExplosionPrefab, rocket.transform.position, rocket.transform.rotation);
+            proj.Explode();
         }
-        if (rocket.activeSelf)
+        else
         {
-            rocket.SetActive(false);
+            bulletPool.Release(rocket);
         }
     }
 }
