@@ -53,8 +53,8 @@ public class MainMenuManager : MonoBehaviour
         yield return SceneManager.LoadSceneAsync(
             gameplayScene, LoadSceneMode.Additive);
 
-        yield return SceneManager.LoadSceneAsync(
-            levelUIScene, LoadSceneMode.Additive);
+        //yield return SceneManager.LoadSceneAsync(
+        //    levelUIScene, LoadSceneMode.Additive);
 
         SceneManager.SetActiveScene(
             SceneManager.GetSceneByName(gameplayScene));

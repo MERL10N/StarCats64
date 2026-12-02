@@ -27,27 +27,31 @@ public class PauseManager : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (isPaused)
+            if (isPaused) { 
                 ResumeGame();
+                pauseMenu.SetActive(false);
+            }
+
             else
+            {
                 PauseGame();
+                pauseMenu.SetActive(true);
+            }   
         }
     }
     public void PauseGame()
     {
         isPaused = true;
         Time.timeScale = 0f;
-        pauseMenu.SetActive(true);
+       
         rocket.SetActive(false);
         DialogueBox.SetActive(false);
-
         pausedEvent.Invoke();
     }
     public void ResumeGame()
     {
         isPaused = false;
         Time.timeScale = 1f;
-        pauseMenu.SetActive(false);
         rocket.SetActive(true);
 
         resumedEvent.Invoke();
