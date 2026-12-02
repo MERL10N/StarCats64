@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8806475321651986718}
   - component: {fileID: -4301517125526169004}
   - component: {fileID: 7659805869504575113}
+  - component: {fileID: 8443628776883331409}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Untagged
@@ -181,3 +182,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::RocketProjectile
   damage: 100
+--- !u!114 &8443628776883331409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5241731233131816039}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edc070755c4595544bde72aa19df6fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::PauseListener

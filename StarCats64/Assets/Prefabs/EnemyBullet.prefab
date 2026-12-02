@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4896968297261465293}
   - component: {fileID: -2295494490456858519}
   - component: {fileID: 2679439240079535009}
+  - component: {fileID: 7504275629124128560}
   m_Layer: 0
   m_Name: EnemyBullet
   m_TagString: Untagged
@@ -180,3 +181,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 146dc7618e232498e89ef6d53f97ba6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  projectileLifetime: 2
+--- !u!114 &7504275629124128560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5736123121715269837}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edc070755c4595544bde72aa19df6fc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::PauseListener

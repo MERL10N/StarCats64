@@ -148,4 +148,14 @@ public class EnemySpawner : MonoBehaviour
         spawnedEnemy.transform.SetPositionAndRotation(new Vector3(randomX, topY, 0), Quaternion.identity);
         spawnedEnemy.SetActive(true);
     }
+
+    public int GetCurrentWave()
+    {
+        return currentWave;
+    }
+
+    public bool GetWaveActive()
+    {
+        return isWaveActive;
+    }
 }
