@@ -27,7 +27,7 @@ public class HealthBarUI : MonoBehaviour
         if (playerHealth == null || healthFill == null)
             return;
 
-        float maxHealth = Mathf.Max(1, playerHealth.maxHealth);
+        float maxHealth = Mathf.Max(1, playerHealth.GetMaxHealth());
         float currentHealth = playerHealth.GetHealth();
 
         healthFill.fillAmount = currentHealth / maxHealth;

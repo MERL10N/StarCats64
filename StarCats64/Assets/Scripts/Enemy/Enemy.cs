@@ -1,129 +1,134 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.AI;
 using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
-    public StateMachine StateMachine { get; private set; }
-    public SpriteRenderer SpriteRenderer { get; private set; }
-    
+    public StateMachine stateMachine { get; private set; }
+    public SpriteRenderer spriteRenderer { get; private set; }
+
     public Transform target;
-    
+
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
-    public HealthManager HealthManager { get; private set; }
+    public HealthManager healthManager { get; private set; }
 
-    public IObjectPool<GameObject> EnemyPool;
+    public IObjectPool<GameObject> enemyPool;
     private ReferenceManager referenceManager;
     private ScoreManager scoreManager;
-        
+    private EnemySpawner spawner;
+    private bool hasBeenReleased;
+    private Rigidbody2D rb2d;
+
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform firePoint2;
-    [SerializeField] private float fireRate = 1;
+    [SerializeField] private float fireRate = 1f;
     [SerializeField] private float nextFireTime = 0f;
     [SerializeField] private float projectileSpeed = 15f;
     [SerializeField] private float projectileLifetime = 2f;
 
-    private ObjectPool<GameObject> bulletPool;
-    
-    [SerializeField] 
+    private static ObjectPool<EnemyProjectile> sharedBulletPool;
+
+    [SerializeField]
     private GameObject spriteExplosionPrefab;
 
     public void SetPool(ObjectPool<GameObject> pool)
     {
-        bulletPool = pool;
+        enemyPool = pool;
     }
-    
+
+    public void SetSpawner(EnemySpawner enemySpawner)
+    {
+        spawner = enemySpawner;
+    }
+
+    private void Awake()
+    {
+        rb2d = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        healthManager = GetComponent<HealthManager>();
+        stateMachine = GetComponent<StateMachine>() ?? gameObject.AddComponent<StateMachine>();
+    }
+
+    private void OnEnable()
+    {
+        hasBeenReleased = false;
+        nextFireTime = Time.time + 0.5f;
+
+        if (rb2d != null)
+        {
+            rb2d.linearVelocity = Vector2.zero;
+            rb2d.angularVelocity = 0f;
+        }
+
+        if (target == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+            {
+                target = player.transform;
+            }
+        }
+
+        healthManager?.SetHealth(50);
+        stateMachine.ChangeState(new ChaseState(this));
+    }
+
     private void Start()
     {
         referenceManager = ReferenceManager.Instance;
-        scoreManager = referenceManager.ScoreManager;
-        SpriteRenderer = GetComponent<SpriteRenderer>();
-        StateMachine = gameObject.AddComponent<StateMachine>();
-        StateMachine.ChangeState(new ChaseState(this));
-        HealthManager = GetComponent<HealthManager>();
-        
-        bulletPool = new ObjectPool<GameObject>(
-            createFunc: () =>
-            {
-                GameObject obj = Instantiate(bulletPrefab);
-                
-                EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
-                if (proj)
-                {
-                    proj.bulletPool = bulletPool;
-                }
+        if (referenceManager != null)
+        {
+            scoreManager = referenceManager.ScoreManager;
+        }
 
-                return obj;
-            },
-            actionOnGet: (obj) =>
-            {
-                obj.SetActive(true);
-            },
-            actionOnRelease: (obj) => obj.SetActive(false),
-            actionOnDestroy: Destroy,
-            collectionCheck: false,
-            defaultCapacity: 20,
-            maxSize: 100
-        );
+        if (sharedBulletPool == null)
+        {
+            sharedBulletPool = new ObjectPool<EnemyProjectile>(
+                createFunc: () =>
+                {
+                    GameObject obj = Instantiate(bulletPrefab);
+                    EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
+                    proj.bulletPool = sharedBulletPool;
+                    return proj;
+                },
+                actionOnGet: null, 
+                actionOnRelease: (proj) => proj.gameObject.SetActive(false),
+                actionOnDestroy: Destroy,
+                collectionCheck: true,
+                defaultCapacity: 50,
+                maxSize: 200
+            );
+        }
     }
 
     private void Update()
     {
-        StateMachine.Start();
+        stateMachine.Start();
     }
 
     public bool CanSeeTarget() => DistanceToTarget() < 10f;
     public float DistanceToTarget() => target ? Vector3.Distance(transform.position, target.position) : Mathf.Infinity;
 
-    // ReSharper disable Unity.PerformanceAnalysis
     public void Shoot()
     {
-        if (bulletPrefab && firePoint && firePoint2)
+        if (bulletPrefab && firePoint && firePoint2 && Time.time >= nextFireTime)
         {
-            if (Time.time >= nextFireTime)
-            {
-                GameObject projectile = bulletPool.Get();
-                GameObject projectile2 = bulletPool.Get();
-                
-                projectile.transform.position = firePoint.position;
-                projectile.transform.rotation = firePoint.rotation;
-                
-                projectile2.transform.position = firePoint2.position;
-                projectile2.transform.rotation = firePoint2.rotation;
-                
-                Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
-                Rigidbody2D rb2 = projectile2.GetComponent<Rigidbody2D>();
+            EnemyProjectile p1 = sharedBulletPool.Get();
+            p1.bulletPool = sharedBulletPool;
+            p1.Launch(firePoint.position, firePoint.rotation, -firePoint.up * projectileSpeed, projectileLifetime);
 
-                if (rb && rb2)
-                {
-                    rb.linearVelocity = -firePoint.up * projectileSpeed;
-                    
-                    rb2.linearVelocity = -firePoint2.up * projectileSpeed;
-                }
+            EnemyProjectile p2 = sharedBulletPool.Get();
+            p2.bulletPool = sharedBulletPool;
+            p2.Launch(firePoint2.position, firePoint2.rotation, -firePoint2.up * projectileSpeed, projectileLifetime);
 
-                nextFireTime = Time.time + 1f / fireRate;
-
-                StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
-                StartCoroutine(ReleaseAfterTime(projectile2, projectileLifetime));
-            }
+            nextFireTime = Time.time + 1f / fireRate;
         }
     }
-    
-    private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
-    {
-        yield return new WaitForSeconds(time);
-        if (projectile.activeSelf)
-        {
-            bulletPool.Release(projectile);
-        }
-    }
-    
+
     public void FaceTarget()
     {
         if (!target) return;
@@ -132,23 +137,37 @@ public class Enemy : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, angle + 90f);
     }
 
+    private void OnDisable()
+    {
+        StopAllCoroutines();
+    }
+
     public void Dies()
     {
-        scoreManager.AddScore(10);
+        if (hasBeenReleased)
+            return;
+
+        hasBeenReleased = true;
+
+        spawner?.NotifyEnemyCleared();
+
+        if (scoreManager != null)
+        {
+            scoreManager.AddScore(10);
+        }
 
         if (spriteExplosionPrefab)
         {
             Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
         }
 
-        if (EnemyPool != null)
+        if (enemyPool != null)
         {
-            EnemyPool.Release(gameObject);
+            enemyPool.Release(gameObject);
         }
         else
         {
             Destroy(gameObject);
         }
-       
     }
 }

@@ -9,12 +9,13 @@ public class BoostManager : MonoBehaviour
     public GameObject dmgBoost;
 
     private float timer;
+    public float interval;
     int type;
 
     void Start()
     {
         // Instantiate(boost, new Vector3(0, 0, 0), Quaternion.identity);
-        timer = 5f;
+        timer = interval;
     }
 
     // Update is called once per frame
@@ -24,7 +25,7 @@ public class BoostManager : MonoBehaviour
 
         if (timer <= 0)
         {
-            timer = 5f;
+            timer = interval;
             Instantiate(makeBoost(), new Vector3(Random.Range(-5f, 5f), transform.position.y, 0), Quaternion.identity).SetActive(true);
         }
     }
