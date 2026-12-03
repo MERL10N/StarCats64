@@ -178,7 +178,6 @@ public class LevelManager : MonoBehaviour
         Time.timeScale = 1f;
         referenceManager = ReferenceManager.Instance;
         referenceManager.DialogueManager.StartNextStory();
-        referenceManager.PauseManager.ResumeGame();
         referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
         referenceManager.playerRocket.currentAmmo = 5;
         resetEnemies.Invoke();
@@ -197,6 +196,9 @@ public class LevelManager : MonoBehaviour
             referenceManager.EnemySpawner.enabled = true;
             referenceManager.EnemySpawner.ClearAllEnemies();
         }
+
+        referenceManager.PauseManager.ResumeGame();
+
     }
 
     public void ReturnToMainMenu()

@@ -23,7 +23,7 @@ public class EnemyBoss : Enemy
     [SerializeField] private GameObject explosionPrefab;
     
     [SerializeField] private Transform laserFirePoint;
-    [SerializeField] private float laserCoolDown = 25f;
+    [SerializeField] private float laserCoolDown = 10f;
     [SerializeField] private GameObject bossLaserPrefab;
 
     private float nextRocketTime;
@@ -32,7 +32,7 @@ public class EnemyBoss : Enemy
     private ObjectPool<GameObject> bossLaserPool;
     private ObjectPool<GameObject> bossRocketPool;
 
-    private HealthManager healthManager;
+    private new HealthManager healthManager;
 
     protected override void Start()
     {
@@ -121,7 +121,7 @@ public class EnemyBoss : Enemy
             return;
 
         GameObject cannonEffect = bossLaserPool.Get();
-        cannonEffect.transform.SetParent(laserFirePoint, worldPositionStays: false);
+        cannonEffect.transform.SetParent(laserFirePoint, worldPositionStays: true);
         cannonEffect.transform.SetLocalPositionAndRotation(
             Vector3.zero,
             Quaternion.Euler(0f, 0f, -90f)
