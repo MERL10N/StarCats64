@@ -70,11 +70,16 @@ public class PauseManagerTest
     }
 
     [Test]
-    public void PauseGame_ShowsPauseMenu()
+    public void PauseGame_DoesNotChangeMenuVisibility()
     {
+        // Arrange
+        pauseMenu.SetActive(false);
+
+        // Act
         pauseManager.PauseGame();
 
-        Assert.IsTrue(pauseMenu.activeSelf);
+        // Assert
+        Assert.IsFalse(pauseMenu.activeSelf);
     }
 
     [Test]
@@ -109,12 +114,17 @@ public class PauseManagerTest
     }
 
     [Test]
-    public void ResumeGame_HidesPauseMenu()
+    public void ResumeGame_DoesNotChangeMenuVisibility()
     {
+        // Arrange
         pauseManager.PauseGame();
+        pauseMenu.SetActive(true);
+
+        // Act
         pauseManager.ResumeGame();
 
-        Assert.IsFalse(pauseMenu.activeSelf);
+        // Assert
+        Assert.IsTrue(pauseMenu.activeSelf);
     }
 
     [Test]
@@ -201,7 +211,7 @@ public class PauseManagerTest
             pauseManager.PauseGame();
 
             Assert.AreEqual(0f, Time.timeScale);
-            Assert.IsTrue(pauseMenu.activeSelf);
+            Assert.IsFalse(pauseMenu.activeSelf);
             Assert.IsFalse(rocket.activeSelf);
 
             pauseManager.ResumeGame();

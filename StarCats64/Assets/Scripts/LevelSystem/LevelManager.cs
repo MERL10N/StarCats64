@@ -207,7 +207,7 @@ public class LevelManager : MonoBehaviour
     public void CheckGameOver()
     {
         referenceManager = ReferenceManager.Instance;
-        if (referenceManager.HealthManager.GetHealth() == 0) GameOver();
+        if (referenceManager.HealthManager.GetHealth() <= 0) GameOver();
     }
     public void GameOver()
     {
