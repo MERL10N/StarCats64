@@ -41,6 +41,11 @@ public class LevelsMode : GameMode
         }
     }
 
+    public ILevelObjective GetObjective()
+    {
+        return currentObjective;
+    }
+
     public void EnemyDefeated()
     {
         if (!gameEnded && !IsLevelComplete())

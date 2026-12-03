@@ -576,6 +576,9 @@ MonoBehaviour:
   gameOverPanel: {fileID: 1664467362}
   gameOverText: {fileID: 588175719}
   retryButton: {fileID: 507887999}
+  resetEnemies:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &198784026
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,7 +949,9 @@ MonoBehaviour:
   nextFireTime: 0
   projectileSpeed: 15
   projectileLifetime: 2
-  spriteExplosionPrefab: {fileID: 739005420964243162, guid: f0e5035e3491c43c9aaf03f06a528bc5, type: 3}
+  clearEnemy:
+    m_PersistentCalls:
+      m_Calls: []
   patrolSpeed: 1.5
   patrolRange: 3
   rocketFirePoints: []
@@ -5201,8 +5206,9 @@ MonoBehaviour:
   ScoreManager: {fileID: 1096112688}
   HealthManager: {fileID: 1416665272}
   EnemySpawner: {fileID: 2039468864}
-  GameStateManager: {fileID: 1540080475}
   LevelManager: {fileID: 137850270}
+  AudioManager: {fileID: 0}
+  playerRocket: {fileID: 0}
 --- !u!1 &1996483455
 GameObject:
   m_ObjectHideFlags: 0
@@ -6006,5 +6012,5 @@ SceneRoots:
   - {fileID: 419692817}
   - {fileID: 275530597}
   - {fileID: 292290157}
-  - {fileID: 545613715}
   - {fileID: 3163426158864478780}
+  - {fileID: 545613715}

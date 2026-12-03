@@ -77,7 +77,7 @@ public class DialogueManager : MonoBehaviour
             StopAllCoroutines();
             dialogueText.text = currentTypeStr;
             isTypeWriterRunning = false;
-        } else if (story.canContinue)
+        } else if (gameObject != null && story.canContinue)
         {
             currentTypeStr = story.Continue();
             StartCoroutine(TypeWriter(currentTypeStr));
@@ -117,7 +117,10 @@ public class DialogueManager : MonoBehaviour
 
     public void StartNextStory()
     {
-        int level = referenceManager.LevelManager.CurrentLevel;
+        int level;
+        if (referenceManager != null) level = referenceManager.LevelManager.CurrentLevel;
+        else level = 1;
+
         if (dialogueAssetList.Length >= level) startDialogue(dialogueAssetList[level - 1]);
     }
 }

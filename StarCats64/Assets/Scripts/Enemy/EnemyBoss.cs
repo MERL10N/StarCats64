@@ -198,6 +198,7 @@ public class EnemyBoss : Enemy
 
     public override void Dies()
     {
+        referenceManager.LevelManager.BossDefeated();
         Destroy(gameObject);
         
         if (spriteExplosionPrefab)

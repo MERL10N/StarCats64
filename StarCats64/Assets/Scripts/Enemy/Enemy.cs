@@ -34,9 +34,8 @@ public class Enemy : MonoBehaviour
 
     private static ObjectPool<EnemyProjectile> sharedBulletPool;
 
-    [SerializeField]
     private UnityEvent clearEnemy;
-    protected GameObject spriteExplosionPrefab;
+    [SerializeField] protected GameObject spriteExplosionPrefab;
 
     public void SetPool(ObjectPool<GameObject> pool)
     {

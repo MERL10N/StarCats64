@@ -23,7 +23,7 @@ public class LevelManager : MonoBehaviour
 
     public int CurrentLevel => levelsMode.CurrentLevel;
     public UnityEvent resetEnemies;
-    
+
     private ReferenceManager referenceManager;
 
     private void Awake()
@@ -51,6 +51,18 @@ public class LevelManager : MonoBehaviour
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
 
         Debug.Log("Starting Level " + CurrentLevel);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+       
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        ContinueToNextLevel();
+        Debug.Log("Start level called");
     }
 
     // temporary testing methods
@@ -167,17 +179,32 @@ public class LevelManager : MonoBehaviour
         referenceManager = ReferenceManager.Instance;
         referenceManager.DialogueManager.StartNextStory();
         referenceManager.PauseManager.ResumeGame();
-        Debug.Log("Starting Level " + CurrentLevel);
         referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
         referenceManager.playerRocket.currentAmmo = 5;
         resetEnemies.Invoke();
-        referenceManager.EnemySpawner.ClearAllEnemies();
         referenceManager.ScoreManager.ResetScore();
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (gameOverPanel != null) levelCompletePanel.SetActive(false);
+
+        if (levelsMode.GetObjective().GetType().Name == "BossObjective")
+        {
+            Debug.Log("Boss started");
+            referenceManager.EnemySpawner.SpawnBoss();
+        }
+
+        else
+        {
+            referenceManager.EnemySpawner.enabled = true;
+            referenceManager.EnemySpawner.ClearAllEnemies();
+        }
     }
 
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
+        int unlockedLevel = Mathf.Min(CurrentLevel, 2);
+        PlayerPrefs.SetInt(unlockedLevelKey, unlockedLevel);
+        PlayerPrefs.Save();
         SceneManager.LoadScene(mainMenuScene);
     }
 

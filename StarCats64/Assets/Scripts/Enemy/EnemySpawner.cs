@@ -19,6 +19,7 @@ public class EnemySpawner : MonoBehaviour
     }
 
     [SerializeField] private EnemyConfig[] enemyConfigs;
+    [SerializeField] private GameObject enemyBossPrefab;
     [SerializeField] private float minimumSpawnTime = 1f;
     [SerializeField] private float maximumSpawnTime = 2f;
     [SerializeField] private float timeBetweenWaves = 3.0f;
@@ -130,15 +131,30 @@ public class EnemySpawner : MonoBehaviour
         isWaveActive = false;
     }
 
+    public void SpawnBoss()
+    {
+        mainCamera = Camera.main;
+
+        Vector3 minScreenBounds = mainCamera.ScreenToWorldPoint(new Vector3(0, 1, 0));
+        Vector3 maxScreenBounds = mainCamera.ScreenToWorldPoint(new Vector3(Screen.width, 1, 0));
+
+        float randomX = Random.Range(minScreenBounds.x, maxScreenBounds.x);
+        float topY = transform.position.y;
+
+        GameObject spawnedEnemy = Instantiate(enemyBossPrefab);
+        spawnedEnemy.transform.SetPositionAndRotation(new Vector3(randomX, topY, 0), Quaternion.identity);
+        spawnedEnemy.SetActive(true);
+    }
+
     public void NotifyEnemyCleared()
     {
         enemiesRemaining = Mathf.Max(0, enemiesRemaining - 1);
         levelManager.EnemyDefeated();
 
-        if (!isWaveActive && enemiesRemaining == 0)
-        {
-            StartCoroutine(AdvanceWaveAfterDelay());
-        }
+        //if (!isWaveActive && enemiesRemaining == 0)
+        //{
+        //    StartCoroutine(AdvanceWaveAfterDelay());
+        //}
     }
 
     private IEnumerator AdvanceWaveAfterDelay()
