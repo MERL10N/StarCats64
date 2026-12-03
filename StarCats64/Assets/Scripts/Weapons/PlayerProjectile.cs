@@ -34,5 +34,16 @@ public class PlayerProjectile : MonoBehaviour
                 enemyHealth.TakeDamage(damage);
             }  
         }
+        else if (other.CompareTag("Boss"))
+        {
+            if (BulletPool != null)
+            {
+                BulletPool.Release(gameObject);
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
+        }
     }
 }
