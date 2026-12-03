@@ -272,6 +272,9 @@ MonoBehaviour:
   levelCompletePanel: {fileID: 1650953812}
   levelCompleteText: {fileID: 601953496}
   continueButton: {fileID: 436354209}
+  gameOverPanel: {fileID: 2067639027}
+  gameOverText: {fileID: 1918900400}
+  retryButton: {fileID: 1295575995}
 --- !u!1 &305854999
 GameObject:
   m_ObjectHideFlags: 0
@@ -1590,7 +1593,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &816025459
 Transform:
   m_ObjectHideFlags: 0
@@ -1620,6 +1623,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   GameOverScreen: {fileID: 2067639027}
   LevelWinScreen: {fileID: 1650953812}
+  WavesToWin: 1
+  currentLevel: 1
 --- !u!1 &829114251
 GameObject:
   m_ObjectHideFlags: 0
@@ -4420,6 +4425,9 @@ MonoBehaviour:
   IsDialogueRunning: 0
   typeWriterSpeed: 0.05
   dialogueTextAsset: {fileID: 4900000, guid: f8e5d4818d6c160468ed8f1e56ca7695, type: 3}
+  dialogueAssetList:
+  - {fileID: 4900000, guid: f8e5d4818d6c160468ed8f1e56ca7695, type: 3}
+  - {fileID: 4900000, guid: 467b59a2bb1641a4e858e6ac839c35f3, type: 3}
 --- !u!4 &1642407234
 Transform:
   m_ObjectHideFlags: 0
@@ -5291,6 +5299,7 @@ MonoBehaviour:
   HealthManager: {fileID: 1416665272}
   EnemySpawner: {fileID: 446644535}
   GameStateManager: {fileID: 816025460}
+  LevelManager: {fileID: 109807481}
 --- !u!1 &2009998428
 GameObject:
   m_ObjectHideFlags: 0

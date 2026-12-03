@@ -33,6 +33,7 @@ public class DialogueManager : MonoBehaviour
     // Ink setup
     private Story story;
     public TextAsset dialogueTextAsset;
+    public TextAsset[] dialogueAssetList;
     private UnityEvent PauseEvent;
     private UnityEvent ResumeEvent;
     private float timer;
@@ -113,5 +114,11 @@ public class DialogueManager : MonoBehaviour
     private void onResumeTrigger() 
     {
         dialogueBox.SetActive(true);
+    }
+
+    public void StartNextStory()
+    {
+        int level = referenceManager.LevelManager.CurrentLevel;
+        if (dialogueAssetList.Length >= level) startDialogue(dialogueAssetList[level - 1]);
     }
 }

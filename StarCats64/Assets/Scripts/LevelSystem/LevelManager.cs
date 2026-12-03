@@ -10,6 +10,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject levelCompletePanel;
     [SerializeField] private GameObject levelCompleteText;
     [SerializeField] private GameObject continueButton;
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject gameOverText;
+    [SerializeField] private GameObject retryButton;
 
     private bool completionShown = false;
 
@@ -18,9 +21,12 @@ public class LevelManager : MonoBehaviour
     private const string mainMenuScene = "MainMenu";
 
     public int CurrentLevel => levelsMode.CurrentLevel;
+    
+    private ReferenceManager referenceManager;
 
     private void Awake()
     {
+        referenceManager = ReferenceManager.Instance;
         levelsMode = new LevelsMode();
 
         int unlockedLevel = Mathf.Clamp(
@@ -38,6 +44,8 @@ public class LevelManager : MonoBehaviour
 
         if (levelCompletePanel != null)
             levelCompletePanel.SetActive(false);
+
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
 
         Debug.Log("Starting Level " + CurrentLevel);
     }
@@ -138,6 +146,8 @@ public class LevelManager : MonoBehaviour
 
         Time.timeScale = 1f;
 
+        referenceManager = ReferenceManager.Instance;
+        referenceManager.DialogueManager.StartNextStory();
         Debug.Log("Starting Level " + CurrentLevel);
     }
 
