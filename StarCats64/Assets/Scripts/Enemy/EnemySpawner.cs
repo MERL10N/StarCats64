@@ -97,6 +97,16 @@ public class EnemySpawner : MonoBehaviour
         Debug.Log($"Initialized {availableTypes.Count} enemy pools: {string.Join(", ", availableTypes)}");
     }
 
+    public void ClearAllEnemies()
+    {
+        foreach (ObjectPool<GameObject> enemyPool in enemyPools.Values)
+        {
+            enemyPool.Dispose();
+        }
+
+        currentWave = 1;
+    }
+
     private void StartNextWave()
     {
         waveEnemyTotalCount = currentWave + waveEnemyMultiplier;

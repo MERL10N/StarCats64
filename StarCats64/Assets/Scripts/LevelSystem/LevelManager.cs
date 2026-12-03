@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Reflection;
+using UnityEngine.Events;
 
 public class LevelManager : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class LevelManager : MonoBehaviour
     private const string mainMenuScene = "MainMenu";
 
     public int CurrentLevel => levelsMode.CurrentLevel;
+    public UnityEvent resetEnemies;
     
     private ReferenceManager referenceManager;
 
@@ -28,6 +30,7 @@ public class LevelManager : MonoBehaviour
     {
         referenceManager = ReferenceManager.Instance;
         levelsMode = new LevelsMode();
+        resetEnemies = new UnityEvent();
 
         int unlockedLevel = Mathf.Clamp(
             PlayerPrefs.GetInt(unlockedLevelKey, 1), 1, 2);
@@ -167,6 +170,9 @@ public class LevelManager : MonoBehaviour
         Debug.Log("Starting Level " + CurrentLevel);
         referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
         referenceManager.playerRocket.currentAmmo = 5;
+        resetEnemies.Invoke();
+        referenceManager.EnemySpawner.ClearAllEnemies();
+        referenceManager.ScoreManager.ResetScore();
     }
 
     public void ReturnToMainMenu()

@@ -53,7 +53,7 @@ public class PauseManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         rocket.SetActive(true);
-
+        pauseMenu.SetActive(false);
         resumedEvent.Invoke();
     }
     public void RestartGame()

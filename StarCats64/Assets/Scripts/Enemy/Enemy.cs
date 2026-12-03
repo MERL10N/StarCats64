@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
@@ -34,6 +35,7 @@ public class Enemy : MonoBehaviour
 
     [SerializeField]
     private GameObject spriteExplosionPrefab;
+    private UnityEvent clearEnemy;
 
     public void SetPool(ObjectPool<GameObject> pool)
     {
@@ -47,10 +49,14 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
+        referenceManager = ReferenceManager.Instance;
         rb2d = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         healthManager = GetComponent<HealthManager>();
         stateMachine = GetComponent<StateMachine>() ?? gameObject.AddComponent<StateMachine>();
+        clearEnemy = referenceManager.LevelManager.resetEnemies;
+        clearEnemy.AddListener(Dies);
+
     }
 
     private void OnEnable()
