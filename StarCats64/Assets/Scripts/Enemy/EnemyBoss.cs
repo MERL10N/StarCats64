@@ -110,19 +110,11 @@ public class EnemyBoss : Enemy
             {
                 rb2d.linearVelocity = -firePoint.up * rocketSpeed;
             }
+
+            StartCoroutine(ExplodeRoutine(rocket, 2f));
         }
     }
-
-    /*
-    private void FireLaser()
-    {
-        if (bossLaserPool == null || laserFirePoint == null)
-            return;
-        GameObject laser = bossLaserPool.Get();
-        laser.transform.position = laserFirePoint.position;
-        laser.transform.rotation = laserFirePoint.rotation;
-    }
-    */
+    
     private void FireLaser()
     {
         if (bossLaserPool == null || laserFirePoint == null)
@@ -170,7 +162,7 @@ public class EnemyBoss : Enemy
 
         if (rocket == null || !rocket.activeSelf) 
             yield break;
-        if (rocket.TryGetComponent(out RocketProjectile proj))
+        if (rocket.TryGetComponent(out EnemyRocket proj))
         {
             proj.Explode();
         }
@@ -182,15 +174,26 @@ public class EnemyBoss : Enemy
 
     private ObjectPool<GameObject> CreateProjectilePool(GameObject prefab, int defaultCap, int maxCap)
     {
-            return new ObjectPool<GameObject>(
-                createFunc: () => Instantiate(prefab),
-                actionOnGet: (obj) => obj.SetActive(true),
-                actionOnRelease: (obj) => obj.SetActive(false),
-                actionOnDestroy: DestroyImmediate,
-                collectionCheck: false,
-                defaultCapacity: defaultCap,
-                maxSize: maxCap
-            );
+        ObjectPool<GameObject> pool = null;
+        pool = new ObjectPool<GameObject>(
+            createFunc: () =>
+            {
+                GameObject obj = Instantiate(prefab);
+                if (obj.TryGetComponent(out EnemyRocket enemyRocket))
+                {
+                    enemyRocket.rocketPool = pool;
+                    enemyRocket.explosionPrefab = explosionPrefab;
+                }
+                return obj;
+            },
+            actionOnGet: (obj) => obj.SetActive(true),
+            actionOnRelease: (obj) => obj.SetActive(false),
+            actionOnDestroy: DestroyImmediate,
+            collectionCheck: false,
+            defaultCapacity: defaultCap,
+            maxSize: maxCap
+        );
+        return pool;
     }
 
     public override void Dies()

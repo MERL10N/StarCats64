@@ -48,7 +48,7 @@ public class PlayerProjectile : MonoBehaviour
             var bossHealth = other.GetComponent<HealthManager>();
             if (bossHealth)
             {
-                bossHealth.TakeDamage(damage);
+                bossHealth.TakeDamage(5);
             }
         }
         else if (other.CompareTag("Shield"))
@@ -64,7 +64,7 @@ public class PlayerProjectile : MonoBehaviour
             var bossShield = other.GetComponent<ShieldManager>();
             if (bossShield)
             {
-                bossShield.TakeDamage(damage);
+                bossShield.TakeDamage(5);
 
                 if (bossShield.GetShield() == 0)
                 {
