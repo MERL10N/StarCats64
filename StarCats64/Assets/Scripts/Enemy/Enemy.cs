@@ -8,9 +8,9 @@ public class Enemy : MonoBehaviour
 {
     public StateMachine StateMachine { get; private set; }
     public SpriteRenderer SpriteRenderer { get; private set; }
-    
+
     public Transform target;
-    
+
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
@@ -19,7 +19,7 @@ public class Enemy : MonoBehaviour
     public IObjectPool<GameObject> EnemyPool;
     private ReferenceManager referenceManager;
     private ScoreManager scoreManager;
-        
+
     [Header("Shooting")]
     [SerializeField] private GameObject bulletPrefab;
     [SerializeField] private Transform firePoint;
@@ -30,15 +30,18 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float projectileLifetime = 2f;
 
     private ObjectPool<GameObject> bulletPool;
-    
-    [SerializeField] 
+
+    [SerializeField]
     private GameObject spriteExplosionPrefab;
 
+    [Header("Audio")]
+    [SerializeField]
+    private AudioClip enemyDeathSound;
     public void SetPool(ObjectPool<GameObject> pool)
     {
         bulletPool = pool;
     }
-    
+
     private void Start()
     {
         referenceManager = ReferenceManager.Instance;
@@ -47,12 +50,12 @@ public class Enemy : MonoBehaviour
         StateMachine = gameObject.AddComponent<StateMachine>();
         StateMachine.ChangeState(new ChaseState(this));
         HealthManager = GetComponent<HealthManager>();
-        
+
         bulletPool = new ObjectPool<GameObject>(
             createFunc: () =>
             {
                 GameObject obj = Instantiate(bulletPrefab);
-                
+
                 EnemyProjectile proj = obj.GetComponent<EnemyProjectile>();
                 if (proj)
                 {
@@ -90,20 +93,20 @@ public class Enemy : MonoBehaviour
             {
                 GameObject projectile = bulletPool.Get();
                 GameObject projectile2 = bulletPool.Get();
-                
+
                 projectile.transform.position = firePoint.position;
                 projectile.transform.rotation = firePoint.rotation;
-                
+
                 projectile2.transform.position = firePoint2.position;
                 projectile2.transform.rotation = firePoint2.rotation;
-                
+
                 Rigidbody2D rb = projectile.GetComponent<Rigidbody2D>();
                 Rigidbody2D rb2 = projectile2.GetComponent<Rigidbody2D>();
 
                 if (rb && rb2)
                 {
                     rb.linearVelocity = -firePoint.up * projectileSpeed;
-                    
+
                     rb2.linearVelocity = -firePoint2.up * projectileSpeed;
                 }
 
@@ -114,7 +117,7 @@ public class Enemy : MonoBehaviour
             }
         }
     }
-    
+
     private IEnumerator ReleaseAfterTime(GameObject projectile, float time)
     {
         yield return new WaitForSeconds(time);
@@ -123,7 +126,7 @@ public class Enemy : MonoBehaviour
             bulletPool.Release(projectile);
         }
     }
-    
+
     public void FaceTarget()
     {
         if (!target) return;
@@ -135,6 +138,11 @@ public class Enemy : MonoBehaviour
     public void Dies()
     {
         scoreManager.AddScore(10);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(enemyDeathSound);
+        }
 
         if (spriteExplosionPrefab)
         {
@@ -149,6 +157,5 @@ public class Enemy : MonoBehaviour
         {
             Destroy(gameObject);
         }
-       
     }
 }

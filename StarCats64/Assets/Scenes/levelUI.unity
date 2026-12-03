@@ -599,6 +599,7 @@ MonoBehaviour:
   levelCompletePanel: {fileID: 1399723769}
   levelCompleteText: {fileID: 2090958476}
   continueButton: {fileID: 460621393}
+  victorySound: {fileID: 8300000, guid: 4b983d6df24d763488914ae0b3be9f44, type: 3}
 --- !u!4 &1711176769
 Transform:
   m_ObjectHideFlags: 0

@@ -19,7 +19,10 @@ public class MainGun : Weapon
    
    [SerializeField]
    private InputAction fireMachineGun;
-   
+
+   [Header("Audio")]
+   [SerializeField]
+   private AudioClip shootingSound;
    private ObjectPool<GameObject> bulletPool;
 
    private void Start()
@@ -71,6 +74,10 @@ public class MainGun : Weapon
         }
         
         StartCoroutine(ReleaseAfterTime(projectile, projectileLifetime));
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(shootingSound);
+        }
     }
     
 

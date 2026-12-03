@@ -13,11 +13,23 @@ public class MainMenuManager : MonoBehaviour
     private const string levelUIScene = "levelUI";
 
     private bool isLoading = false;
+    [Header("Audio")]
+    [SerializeField] private AudioClip buttonSound;
+
+    private void PlayButtonSound()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(buttonSound);
+        }
+    }
 
     public void NewGame()
     {
         if (isLoading)
             return;
+
+        PlayButtonSound();
 
         PlayerPrefs.SetInt(gameStartedKey, 1);
         PlayerPrefs.SetInt(startingLevelKey, 1);
@@ -36,6 +48,8 @@ public class MainMenuManager : MonoBehaviour
             NewGame();
             return;
         }
+
+        PlayButtonSound();
 
         int unlockedLevel = PlayerPrefs.GetInt(unlockedLevelKey, 1);
 
@@ -66,6 +80,7 @@ public class MainMenuManager : MonoBehaviour
 
     public void QuitGame()
     {
+        PlayButtonSound();
         Debug.Log("Quitting Game");
         Application.Quit();
     }

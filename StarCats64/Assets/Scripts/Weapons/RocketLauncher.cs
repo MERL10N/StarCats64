@@ -24,6 +24,12 @@ public class RocketLauncher : Weapon
     [SerializeField]
     private InputAction fireRocket;
 
+    [Header("Audio")]
+    [SerializeField]
+    private AudioClip rocketLaunchSound;
+
+    [SerializeField]
+    private AudioClip rocketExplosionSound;
     private ObjectPool<GameObject> bulletPool;
     
     
@@ -65,6 +71,10 @@ public class RocketLauncher : Weapon
         }
         
         StartCoroutine(ExplodeRoutine(projectile, projectileLifetime));
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(rocketLaunchSound);
+        }
     }
     
     
@@ -76,6 +86,10 @@ public class RocketLauncher : Weapon
         if (spriteExplosionPrefab)
         {
             Instantiate(spriteExplosionPrefab, rocket.transform.position, rocket.transform.rotation);
+        }
+        if (rocket.activeSelf && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(rocketExplosionSound);
         }
         if (rocket.activeSelf)
         {

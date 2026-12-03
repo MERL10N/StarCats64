@@ -14,6 +14,17 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject DialogueBox;
 
     private bool isPaused = false;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip buttonSound;
+
+    private void PlayButtonSound()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(buttonSound);
+        }
+    }
     void Start()
     {
         Time.timeScale = 1f;
@@ -35,6 +46,7 @@ public class PauseManager : MonoBehaviour
     }
     public void PauseGame()
     {
+        PlayButtonSound();
         isPaused = true;
         Time.timeScale = 0f;
         pauseMenu.SetActive(true);
@@ -45,6 +57,7 @@ public class PauseManager : MonoBehaviour
     }
     public void ResumeGame()
     {
+        PlayButtonSound();
         isPaused = false;
         Time.timeScale = 1f;
         pauseMenu.SetActive(false);
@@ -54,6 +67,7 @@ public class PauseManager : MonoBehaviour
     }
     public void RestartGame()
     {
+        PlayButtonSound();
         Time.timeScale = 1f;
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().name

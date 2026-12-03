@@ -10,7 +10,9 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private GameObject levelCompletePanel;
     [SerializeField] private GameObject levelCompleteText;
     [SerializeField] private GameObject continueButton;
-
+    
+    [Header("Audio")]
+    [SerializeField] private AudioClip victorySound;
     private bool completionShown = false;
 
     private const string unlockedLevelKey = "HighestUnlockedLevel";
@@ -79,6 +81,10 @@ public class LevelManager : MonoBehaviour
             return;
 
         completionShown = true;
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(victorySound);
+        }
         Time.timeScale = 0f;
 
         UpdateCompletionText();

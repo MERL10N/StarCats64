@@ -155,4 +155,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 004af69c8b11cf24588aff10fb52a3fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageBoost
+  powerUpSound: {fileID: 8300000, guid: 85022a6545d6bfb428aef49d8c3c90f7, type: 3}
   bullet: {fileID: 3634852451069270879, guid: 5ae586d082f6c46a7aca2a1342dced18, type: 3}

@@ -127,6 +127,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   health: 30
   maxHealth: 50
+  enablePlayerSounds: 1
+  damageSound: {fileID: 8300000, guid: 5195bbb31657fd04eb70655cd8d1d77a, type: 3}
+  deathSound: {fileID: 8300000, guid: 6bdb0e5f4eb75bf459b3d30105076425, type: 3}
+  healingSound: {fileID: 8300000, guid: 5a40bace5675d9e4c941aa60891ca83f, type: 3}
 --- !u!70 &5762615963023165774
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -266,6 +270,8 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  rocketLaunchSound: {fileID: 8300000, guid: c6c387fb1827e4647b57f4b6f20b8522, type: 3}
+  rocketExplosionSound: {fileID: 8300000, guid: b8c6fc6ad8ccd774b8d06d5ba73071a3, type: 3}
 --- !u!1 &7548411446532134489
 GameObject:
   m_ObjectHideFlags: 0
@@ -359,3 +365,4 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  shootingSound: {fileID: 8300000, guid: a0458ff1181eb6044ad6f2fc595318db, type: 3}

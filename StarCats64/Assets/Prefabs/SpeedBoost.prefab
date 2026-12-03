@@ -143,6 +143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46fd614ceb0468d43a4dbcf787a46d3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedBoost
+  powerUpSound: {fileID: 8300000, guid: 85022a6545d6bfb428aef49d8c3c90f7, type: 3}
   ship: {fileID: 0}
 --- !u!114 &2726164181643326530
 MonoBehaviour:

@@ -1,5 +1,5 @@
-
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class AudioManager : MonoBehaviour
 {
@@ -8,6 +8,10 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     public AudioSource musicSource;
     public AudioSource sfxSource;
+
+    [Header("Music Clips")]
+    public AudioClip menuMusic;
+    public AudioClip gameplayMusic;
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -18,6 +22,42 @@ public class AudioManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+        UpdateMusic(SceneManager.GetActiveScene().name);
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        UpdateMusic(scene.name);
+    }
+
+    private void UpdateMusic(string sceneName)
+    {
+        if (Instance != this) return;
+
+        if (sceneName == "MainMenu")
+        {
+            StopMusic();
+            PlayMusic(menuMusic);
+        }
+        else if (sceneName == "joy")
+        {
+            StopMusic();
+            PlayMusic(gameplayMusic);
+        }
     }
     public void PlayMusic(AudioClip clip)
     {

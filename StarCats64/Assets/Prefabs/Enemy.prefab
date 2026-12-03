@@ -184,6 +184,7 @@ MonoBehaviour:
   projectileSpeed: 10
   projectileLifetime: 2
   spriteExplosionPrefab: {fileID: 739005420964243162, guid: 201c0e5b0b12a4089805bd81166cebc2, type: 3}
+  enemyDeathSound: {fileID: 8300000, guid: b8c6fc6ad8ccd774b8d06d5ba73071a3, type: 3}
 --- !u!114 &5884231247953359350
 MonoBehaviour:
   m_ObjectHideFlags: 0

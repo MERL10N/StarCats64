@@ -263,6 +263,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   DialogueBox: {fileID: 795466475}
+  buttonSound: {fileID: 8300000, guid: 3981d0ca46dc9464fbf3b3546f766786, type: 3}
 --- !u!4 &305855001
 Transform:
   m_ObjectHideFlags: 0
@@ -486,6 +487,7 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  shootingSound: {fileID: 8300000, guid: a0458ff1181eb6044ad6f2fc595318db, type: 3}
 --- !u!1 &580443304
 GameObject:
   m_ObjectHideFlags: 0
@@ -1383,7 +1385,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -255, y: -113.16}
+  m_AnchoredPosition: {x: -255, y: -113.160034}
   m_SizeDelta: {x: 127.04, y: 31.2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &954750821
@@ -1549,6 +1551,8 @@ MonoBehaviour:
     m_SingletonActionBindings: []
     m_Flags: 0
     m_Priority: 0
+  rocketLaunchSound: {fileID: 8300000, guid: c6c387fb1827e4647b57f4b6f20b8522, type: 3}
+  rocketExplosionSound: {fileID: 8300000, guid: b8c6fc6ad8ccd774b8d06d5ba73071a3, type: 3}
 --- !u!1 &1149383569
 GameObject:
   m_ObjectHideFlags: 0
@@ -2318,6 +2322,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   health: 30
   maxHealth: 50
+  enablePlayerSounds: 0
+  damageSound: {fileID: 0}
+  deathSound: {fileID: 0}
+  healingSound: {fileID: 0}
+  gameOverSound: {fileID: 0}
 --- !u!114 &1399015772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2458,6 +2467,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   health: 10
   maxHealth: 50
+  enablePlayerSounds: 1
+  damageSound: {fileID: 8300000, guid: 5195bbb31657fd04eb70655cd8d1d77a, type: 3}
+  deathSound: {fileID: 8300000, guid: 6bdb0e5f4eb75bf459b3d30105076425, type: 3}
+  healingSound: {fileID: 8300000, guid: 5a40bace5675d9e4c941aa60891ca83f, type: 3}
+  gameOverSound: {fileID: 8300000, guid: 178f1ea869015ba4eb5404ff1e0919be, type: 3}
 --- !u!70 &1416665273
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
