@@ -43,7 +43,7 @@ public class EnemyRocket : MonoBehaviour
             if (playerHealth)
             {
                 playerHealth.TakeDamage(damage);
-                Debug.Log("Player Health: " + playerHealth.GetHealth());
+                //Debug.Log("Player Health: " + playerHealth.GetHealth());
             }
 
             Explode();

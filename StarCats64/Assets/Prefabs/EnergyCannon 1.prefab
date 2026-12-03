@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2668686455787266312}
   - component: {fileID: 3255152896120670384}
   - component: {fileID: 1693296405229144083}
+  - component: {fileID: -8583296588168566213}
   m_Layer: 0
   m_Name: EnergyCannon 1
   m_TagString: Untagged
@@ -204,3 +205,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Gameplay::Destroyer
   timeToDestroy: 2.5
+--- !u!114 &-8583296588168566213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6947116549679634148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1651a5aa7f9ea4a3cbeb6b4f1c1dca1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Gameplay::EnemyBossLaser
+  beamCollider: {fileID: 0}
+  firePoint: {fileID: 0}
+  chargeDuration: 0
+  fireDuration: 0
+  damage: 100
