@@ -1,0 +1,168 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Pool;
+
+public class EnemyBoss : Enemy
+{
+    [Header("Patrol")]
+    [SerializeField]
+    private float patrolSpeed = 1.5f;
+
+    [SerializeField] 
+    private float patrolRange = 3.0f;
+    
+    private Vector3 anchorPosition;
+    private int patrolDirection = 1;
+
+    [Header("Shield")] 
+    [SerializeField] private int maxShield = 100;
+    [SerializeField] private GameObject shieldPrefab;
+    private int currentShield;
+
+    [Header("Boss Weapon")] 
+    [SerializeField] private Transform[] rocketFirePoints;
+    [SerializeField] private float rocketCoolDown = 3.0f;
+    [SerializeField] private float rocketSpeed = 3.0f;
+    [SerializeField] private float rocketLifeTime = 5.0f;
+    [SerializeField] private GameObject bossRocketPrefab;
+    [SerializeField] private GameObject explosionPrefab;
+    
+    [SerializeField] private Transform laserFirePoint;
+    [SerializeField] private float laserCoolDown = 25f;
+    [SerializeField] private GameObject bossLaserPrefab;
+
+    private float nextRocketTime;
+    private float nextLaserTime;
+    
+    private ObjectPool<GameObject> bossLaserPool;
+    private ObjectPool<GameObject> bossRocketPool;
+
+    protected override void Awake()
+    {
+        base.Awake();
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        
+        bossRocketPool = CreateProjectilePool(bossRocketPrefab, 10, 40);
+        bossLaserPool = CreateProjectilePool(bossLaserPrefab, 1, 2);
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        
+        anchorPosition = transform.position;
+        patrolDirection = 1;
+        currentShield = maxShield;
+        nextRocketTime = Time.time + rocketCoolDown;
+        nextLaserTime = Time.time + laserCoolDown;
+    }
+
+    protected override void Update()
+    {
+        PatrolHorizontal();
+        HandleWeapons();
+    }
+
+    private void PatrolHorizontal()
+    {
+        float targetX = anchorPosition.x + patrolDirection * patrolRange;
+        float nextX   = Mathf.MoveTowards(transform.position.x, targetX, patrolSpeed * Time.deltaTime);
+        transform.position = new Vector3(nextX, transform.position.y, transform.position.z);
+        
+        if (Mathf.Approximately(transform.position.x, targetX))
+        {
+            patrolDirection *= -1;
+        }
+    }
+
+    private void HandleWeapons()
+    {
+        if (Time.time > nextRocketTime)
+        {
+            FireRocket();
+            nextRocketTime = Time.time + rocketCoolDown;
+        }
+
+        if (Time.time > nextLaserTime)
+        {
+            FireLaser();
+            nextLaserTime = Time.time + laserCoolDown;
+        }
+    }
+
+    private void FireRocket()
+    {
+        if (bossRocketPool == null || rocketFirePoints == null)
+            return;
+        foreach(Transform firePoint in rocketFirePoints)
+        {
+            if (!firePoint)
+                continue;
+            
+            GameObject rocket = bossRocketPool.Get();
+            rocket.transform.SetPositionAndRotation(firePoint.position, firePoint.rotation);
+
+            if (rocket.TryGetComponent(out Rigidbody2D rb2d))
+            {
+                rb2d.linearVelocity = -firePoint.up * rocketSpeed;
+            }
+        }
+    }
+
+    private void FireLaser()
+    {
+        if (bossLaserPool == null || laserFirePoint == null)
+            return;
+        GameObject laser = bossLaserPool.Get();
+        laser.transform.SetPositionAndRotation(laserFirePoint.position, laserFirePoint.rotation);
+
+        if (laser.TryGetComponent(out Rigidbody2D rb2D))
+        {
+            rb2D.linearVelocity = -laserFirePoint.up;
+        }
+    }
+    
+    private IEnumerator ExplodeRoutine(GameObject rocket, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        if (rocket == null || !rocket.activeSelf) 
+            yield break;
+        if (rocket.TryGetComponent(out RocketProjectile proj))
+        {
+            proj.Explode();
+        }
+        else
+        {
+            bossRocketPool.Release(rocket);
+        }
+    }
+
+    private void UpdateShield()
+    {
+        if (shieldPrefab != null)
+        {
+            shieldPrefab.SetActive(currentShield > 0);
+        }
+        
+    }
+
+    private ObjectPool<GameObject> CreateProjectilePool(GameObject prefab, int defaultCap, int maxCap)
+    {
+            return new ObjectPool<GameObject>(
+                createFunc: () => Instantiate(prefab),
+                actionOnGet: (obj) => obj.SetActive(true),
+                actionOnRelease: (obj) => obj.SetActive(false),
+                actionOnDestroy: DestroyImmediate,
+                collectionCheck: false,
+                defaultCapacity: defaultCap,
+                maxSize: maxCap
+            );
+    }
+
+}
