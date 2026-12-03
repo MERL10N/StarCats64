@@ -33,7 +33,7 @@ public class Enemy : MonoBehaviour
     private static ObjectPool<EnemyProjectile> sharedBulletPool;
 
     [SerializeField]
-    private GameObject spriteExplosionPrefab;
+    protected GameObject spriteExplosionPrefab;
 
     public void SetPool(ObjectPool<GameObject> pool)
     {

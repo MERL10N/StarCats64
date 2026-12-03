@@ -15,11 +15,6 @@ public class EnemyBoss : Enemy
     private Vector3 anchorPosition;
     private int patrolDirection = 1;
 
-    [Header("Shield")] 
-    [SerializeField] private int maxShield = 100;
-    [SerializeField] private GameObject shieldPrefab;
-    private int currentShield;
-
     [Header("Boss Weapon")] 
     [SerializeField] private Transform[] rocketFirePoints;
     [SerializeField] private float rocketCoolDown = 3.0f;
@@ -38,6 +33,8 @@ public class EnemyBoss : Enemy
     private ObjectPool<GameObject> bossLaserPool;
     private ObjectPool<GameObject> bossRocketPool;
 
+    private HealthManager healthManager;
+
     protected override void Awake()
     {
         base.Awake();
@@ -49,6 +46,7 @@ public class EnemyBoss : Enemy
         
         bossRocketPool = CreateProjectilePool(bossRocketPrefab, 10, 40);
         bossLaserPool = CreateProjectilePool(bossLaserPrefab, 1, 2);
+        healthManager = GetComponent<HealthManager>();
     }
 
     protected override void OnEnable()
@@ -57,7 +55,6 @@ public class EnemyBoss : Enemy
         
         anchorPosition = transform.position;
         patrolDirection = 1;
-        currentShield = maxShield;
         nextRocketTime = Time.time + rocketCoolDown;
         nextLaserTime = Time.time + laserCoolDown;
     }
@@ -66,6 +63,11 @@ public class EnemyBoss : Enemy
     {
         PatrolHorizontal();
         HandleWeapons();
+
+        if (healthManager.GetHealth() <= 0)
+        {
+            Dies();
+        }
     }
 
     private void PatrolHorizontal()
@@ -143,15 +145,6 @@ public class EnemyBoss : Enemy
         }
     }
 
-    private void UpdateShield()
-    {
-        if (shieldPrefab != null)
-        {
-            shieldPrefab.SetActive(currentShield > 0);
-        }
-        
-    }
-
     private ObjectPool<GameObject> CreateProjectilePool(GameObject prefab, int defaultCap, int maxCap)
     {
             return new ObjectPool<GameObject>(
@@ -163,6 +156,16 @@ public class EnemyBoss : Enemy
                 defaultCapacity: defaultCap,
                 maxSize: maxCap
             );
+    }
+
+    public override void Dies()
+    {
+        Destroy(gameObject);
+        
+        if (spriteExplosionPrefab)
+        {
+            Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
+        }
     }
 
 }

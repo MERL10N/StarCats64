@@ -6,6 +6,8 @@ TagManager:
   tags:
   - BoostDespawn
   - Enemy
+  - Boss
+  - Shield
   layers:
   - Default
   - TransparentFX

@@ -44,6 +44,33 @@ public class PlayerProjectile : MonoBehaviour
             {
                 gameObject.SetActive(false);
             }
+            
+            var bossHealth = other.GetComponent<HealthManager>();
+            if (bossHealth)
+            {
+                bossHealth.TakeDamage(damage);
+            }
+        }
+        else if (other.CompareTag("Shield"))
+        {
+            if (BulletPool != null)
+            {
+                BulletPool.Release(gameObject);
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
+            var bossShield = other.GetComponent<ShieldManager>();
+            if (bossShield)
+            {
+                bossShield.TakeDamage(damage);
+
+                if (bossShield.GetShield() == 0)
+                {
+                    bossShield.RemoveShield();
+                }
+            }
         }
     }
 }
