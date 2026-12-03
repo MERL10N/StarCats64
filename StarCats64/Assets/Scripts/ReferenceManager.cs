@@ -9,8 +9,8 @@ public class ReferenceManager : MonoBehaviour
     public ScoreManager ScoreManager;
     public HealthManager HealthManager;
     public EnemySpawner EnemySpawner;
-    public GameStateManager GameStateManager;
     public LevelManager LevelManager;
+    public Weapon playerRocket;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()

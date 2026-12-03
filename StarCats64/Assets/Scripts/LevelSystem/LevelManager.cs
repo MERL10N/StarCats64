@@ -96,6 +96,7 @@ public class LevelManager : MonoBehaviour
 
         if (levelCompletePanel != null)
             levelCompletePanel.SetActive(true);
+            referenceManager.PauseManager.PauseGame();
 
         int unlockedLevel = Mathf.Min(CurrentLevel + 1, 2);
 
@@ -144,17 +145,69 @@ public class LevelManager : MonoBehaviour
         if (levelCompletePanel != null)
             levelCompletePanel.SetActive(false);
 
-        Time.timeScale = 1f;
+        StartLevel();
+    }
 
+    public void RestartLevel()
+    {
+        completionShown = false;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
+        StartLevel();
+    }
+
+    private void StartLevel()
+    {
+        Time.timeScale = 1f;
         referenceManager = ReferenceManager.Instance;
         referenceManager.DialogueManager.StartNextStory();
+        referenceManager.PauseManager.ResumeGame();
         Debug.Log("Starting Level " + CurrentLevel);
+        referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
+        referenceManager.playerRocket.currentAmmo = 5;
     }
 
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(mainMenuScene);
+    }
+
+    private void UpdateGameOverText()
+    {
+        if (gameOverText == null)
+            return;
+
+        string message = "Level " + CurrentLevel + " Failed";
+
+        foreach (Component component in gameOverText.GetComponents<Component>())
+        {
+            if (component == null)
+                continue;
+
+            PropertyInfo property = component.GetType().GetProperty("text");
+
+            if (property != null &&
+                property.PropertyType == typeof(string) &&
+                property.CanWrite)
+            {
+                property.SetValue(component, message);
+                break;
+            }
+        }
+    }
+    public void CheckGameOver()
+    {
+        referenceManager = ReferenceManager.Instance;
+        if (referenceManager.HealthManager.GetHealth() == 0) GameOver();
+    }
+    public void GameOver()
+    {
+        referenceManager.PauseManager.PauseGame();
+        UpdateGameOverText();
+        if (gameOverPanel != null) gameOverPanel.SetActive(true);
     }
 
     private void OnDestroy()

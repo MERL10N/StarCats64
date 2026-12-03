@@ -4,10 +4,13 @@ public class HealthManager : MonoBehaviour
 {
     [SerializeField] int health;
     [SerializeField] int maxHealth;
+
+    private ReferenceManager referenceManaegr;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         health = maxHealth;
+        referenceManaegr = ReferenceManager.Instance;
     }
 
     // Update is called once per frame
@@ -18,7 +21,10 @@ public class HealthManager : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health -= damage;
-        if (health < 0) health = 0;
+        if (health <= 0)
+        {
+            referenceManaegr.LevelManager.CheckGameOver();
+        }
     }
 
     public void RestoreHealth(int amt)
@@ -41,7 +47,8 @@ public class HealthManager : MonoBehaviour
     {
         health = amt;
         if (health > maxHealth) health = maxHealth;
-        else if (health < 0) health = 0;
+
+        else if (health < 0) health = 0; 
     }
 
     public int GetMaxHealth()
