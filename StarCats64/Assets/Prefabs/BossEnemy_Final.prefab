@@ -350,7 +350,7 @@ MonoBehaviour:
   projectileLifetime: 2
   spriteExplosionPrefab: {fileID: 739005420964243162, guid: f0e5035e3491c43c9aaf03f06a528bc5, type: 3}
   patrolSpeed: 2
-  patrolRange: 6
+  patrolRange: 8
   rocketFirePoints:
   - {fileID: 1146894123827569370}
   - {fileID: 9136194380869503507}
@@ -360,7 +360,7 @@ MonoBehaviour:
   bossRocketPrefab: {fileID: 5241731233131816039, guid: 4a202569f25034b3e82bb4c9b5063872, type: 3}
   explosionPrefab: {fileID: 739005420964243162, guid: 201c0e5b0b12a4089805bd81166cebc2, type: 3}
   laserFirePoint: {fileID: 6166412747657345952}
-  laserCoolDown: 5
+  laserCoolDown: 8
   bossLaserPrefab: {fileID: 2591058019112449544, guid: 12bf6d1877d64475eb298d531020b391, type: 3}
 --- !u!61 &6956700959760249444
 BoxCollider2D:

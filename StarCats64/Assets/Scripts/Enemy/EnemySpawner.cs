@@ -134,15 +134,11 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnBoss()
     {
         mainCamera = Camera.main;
-
-        Vector3 minScreenBounds = mainCamera.ScreenToWorldPoint(new Vector3(0, 1, 0));
-        Vector3 maxScreenBounds = mainCamera.ScreenToWorldPoint(new Vector3(Screen.width, 1, 0));
-
-        float randomX = Random.Range(minScreenBounds.x, maxScreenBounds.x);
+        
         float topY = transform.position.y;
 
         GameObject spawnedEnemy = Instantiate(enemyBossPrefab);
-        spawnedEnemy.transform.SetPositionAndRotation(new Vector3(randomX, topY, 0), Quaternion.identity);
+        spawnedEnemy.transform.SetPositionAndRotation(new Vector3(0, topY, 0), Quaternion.identity);
         spawnedEnemy.SetActive(true);
     }
 
