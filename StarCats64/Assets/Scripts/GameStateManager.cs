@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameStateManager : MonoBehaviour
 {
@@ -7,9 +8,13 @@ public class GameStateManager : MonoBehaviour
     private HealthManager playerHealthManager;
     private EnemySpawner enemySpawner;
     private PauseManager pauseManager;
+    private DialogueManager dialogueManager;
 
     [SerializeField] GameObject GameOverScreen;
     [SerializeField] GameObject LevelWinScreen;
+
+    public int WavesToWin = 1;
+    public int currentLevel = 1;
 
     void Start()
     {
@@ -17,6 +22,7 @@ public class GameStateManager : MonoBehaviour
         playerHealthManager = referenceManager.HealthManager;
         enemySpawner = referenceManager.EnemySpawner;
         pauseManager = referenceManager.PauseManager;
+        dialogueManager = referenceManager.DialogueManager;
 
         GameOverScreen.SetActive(false);
         LevelWinScreen.SetActive(false);
@@ -33,18 +39,27 @@ public class GameStateManager : MonoBehaviour
 
         if(CheckWinState())
         {
-            GameOverScreen.SetActive(true);
+            LevelWinScreen.SetActive(true);
             pauseManager.PauseGame();
         }
     }
     bool CheckWinState()
     {
-        return (enemySpawner.GetCurrentWave() == 3 && !enemySpawner.GetWaveActive());
+        return (enemySpawner.GetCurrentWave() == WavesToWin && enemySpawner.GetWaveActive());
     }
 
     bool CheckLoseState()
     {
         return (playerHealthManager.GetHealth() == 0);
+    }
+
+    public void LoadNextLevel(int level)
+    {
+        currentLevel++;
+        WavesToWin++;
+        dialogueManager.StartNextStory();
+        pauseManager.ResumeGame();
+        LevelWinScreen.SetActive(false);
     }
 
 }

@@ -1,0 +1,6 @@
+GENERAL GELATO: Watch out!
+AGENT MEOWBERT: Woah... it can't be...
+GENERAL GELATO: I can't believe it's real! Planet Doggerton's fabled superweapon...
+AGENT MEOWBERT: EVIL SNOOPY!!!
+GENERAL GELATO: Requesting backup for you right now. Try to hold steady in the meantime!
+AGENT MEOWBERT: I'll do my best. This will be a tough one.

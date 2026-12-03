@@ -7,6 +7,9 @@ public class EnemySpawner : MonoBehaviour
 {
     public enum EnemyType { ShibaBrown, ShibaYellow, ShibaWhite }
 
+    private ReferenceManager referenceManager;
+    private LevelManager levelManager;
+
     [System.Serializable]
     public struct EnemyConfig
     {
@@ -36,6 +39,9 @@ public class EnemySpawner : MonoBehaviour
         mainCamera = Camera.main;
         InitializeEnemyPools();
         StartNextWave();
+
+        referenceManager = ReferenceManager.Instance;
+        levelManager = referenceManager.LevelManager;
     }
 
     private void InitializeEnemyPools()
@@ -117,6 +123,7 @@ public class EnemySpawner : MonoBehaviour
     public void NotifyEnemyCleared()
     {
         enemiesRemaining = Mathf.Max(0, enemiesRemaining - 1);
+        levelManager.EnemyDefeated();
 
         if (!isWaveActive && enemiesRemaining == 0)
         {
