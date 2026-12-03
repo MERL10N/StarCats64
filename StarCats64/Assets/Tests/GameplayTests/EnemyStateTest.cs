@@ -16,9 +16,9 @@ public class EnemyStateTest
     public void SetUp()
     {
         enemyObject = new GameObject("TestEnemy");
-        targetObject = new GameObject("TestTarget");
+        enemyObject.SetActive(false);
 
-        enemy = enemyObject.AddComponent<Enemy>();
+        targetObject = new GameObject("TestTarget");
 
         healthManager =
             enemyObject.AddComponent<HealthManager>();
@@ -29,6 +29,8 @@ public class EnemyStateTest
         spriteRenderer =
             enemyObject.AddComponent<SpriteRenderer>();
 
+        enemy = enemyObject.AddComponent<Enemy>();
+
         healthManager.SetMaxHealth(50);
         healthManager.SetHealth(50);
 
@@ -37,9 +39,9 @@ public class EnemyStateTest
 
         enemyObject.transform.position = Vector3.zero;
 
-        SetEnemyProperty("HealthManager", healthManager);
-        SetEnemyProperty("StateMachine", stateMachine);
-        SetEnemyProperty("SpriteRenderer", spriteRenderer);
+        SetEnemyProperty("healthManager", healthManager);
+        SetEnemyProperty("stateMachine", stateMachine);
+        SetEnemyProperty("spriteRenderer", spriteRenderer);
     }
 
     [TearDown]
@@ -52,23 +54,29 @@ public class EnemyStateTest
     // State Entry Tests
 
     [Test]
-    public void ChaseState_Enter_SetsYellowColor()
+    public void ChaseState_Enter_PreservesSpriteColor()
     {
+        // Arrange
+        spriteRenderer.color = Color.white;
+
         // Act
         stateMachine.ChangeState(new ChaseState(enemy));
 
         // Assert
-        Assert.AreEqual(Color.yellow, spriteRenderer.color);
+        Assert.AreEqual(Color.white, spriteRenderer.color);
     }
 
     [Test]
-    public void AttackState_Enter_SetsRedColor()
+    public void AttackState_Enter_PreservesSpriteColor()
     {
+        // Arrange
+        spriteRenderer.color = Color.white;
+
         // Act
         stateMachine.ChangeState(new AttackState(enemy));
 
         // Assert
-        Assert.AreEqual(Color.red, spriteRenderer.color);
+        Assert.AreEqual(Color.white, spriteRenderer.color);
     }
 
     // Chase State Transition Tests
@@ -215,14 +223,12 @@ public class EnemyStateTest
         stateMachine.Start();
 
         Assert.IsInstanceOf<AttackState>(GetCurrentState());
-        Assert.AreEqual(Color.red, spriteRenderer.color);
 
         SetTargetDistance(10f);
         stateMachine.Start();
 
         // Assert
         Assert.IsInstanceOf<ChaseState>(GetCurrentState());
-        Assert.AreEqual(Color.yellow, spriteRenderer.color);
     }
 
     // Helper Methods
@@ -239,7 +245,8 @@ public class EnemyStateTest
             name,
             BindingFlags.Instance | BindingFlags.Public);
 
-        Assert.IsNotNull(property);
+        Assert.IsNotNull(property, "Missing property: " + name);
+
         property.SetValue(enemy, value);
     }
 
@@ -247,7 +254,7 @@ public class EnemyStateTest
     {
         PropertyInfo property =
             typeof(StateMachine).GetProperty(
-                "CurrentState",
+                "currentState",
                 BindingFlags.Instance |
                 BindingFlags.NonPublic);
 

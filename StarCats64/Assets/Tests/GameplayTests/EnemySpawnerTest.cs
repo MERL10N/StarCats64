@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Pool;
 using System.Reflection;
+using System.Collections;
 using System.Collections.Generic;
 
 public class EnemySpawnerTest
@@ -26,6 +27,7 @@ public class EnemySpawnerTest
         enemies = new List<GameObject>();
 
         spawnerObject = new GameObject("TestSpawner");
+
         spawnerObject.transform.position =
             new Vector3(0f, 8f, 0f);
 
@@ -47,11 +49,14 @@ public class EnemySpawnerTest
                 GameObject enemy =
                     new GameObject("TestEnemy");
 
+                enemy.SetActive(false);
                 enemies.Add(enemy);
+
                 return enemy;
             },
 
-            actionOnGet: obj => obj.SetActive(true),
+            actionOnGet: obj => { },
+
             actionOnRelease: obj => obj.SetActive(false),
 
             actionOnDestroy:
@@ -62,10 +67,28 @@ public class EnemySpawnerTest
             maxSize: 50
         );
 
-        SetField("enemyPool", pool);
+        var pools = new Dictionary<
+            EnemySpawner.EnemyType,
+            ObjectPool<GameObject>>();
+
+        pools.Add(
+            EnemySpawner.EnemyType.ShibaBrown, pool);
+
+        var availableTypes =
+            new List<EnemySpawner.EnemyType>
+            {
+                EnemySpawner.EnemyType.ShibaBrown
+            };
+
+        SetField("enemyPools", pools);
+        SetField("availableTypes", availableTypes);
         SetField("mainCamera", testCamera);
+
         SetField("minimumSpawnTime", 2f);
         SetField("maximumSpawnTime", 2f);
+
+        SetField("currentWave", 1);
+        SetField("isWaveActive", false);
     }
 
     [TearDown]
@@ -87,92 +110,149 @@ public class EnemySpawnerTest
         Random.state = originalRandomState;
     }
 
-    // Spawn Interval Tests
-
-    [TestCase(0f)]
-    [TestCase(1f)]
-    [TestCase(5f)]
-    public void SetSpawnTime_EqualBounds_ReturnsExactTime(
-        float interval)
-    {
-        // Arrange
-        SetField("minimumSpawnTime", interval);
-        SetField("maximumSpawnTime", interval);
-
-        // Act
-        InvokeMethod("SetTimeUntilNextSpawn");
-
-        // Assert
-        Assert.AreEqual(
-            interval, GetSpawnTimer(), 0.0001f);
-    }
-
-    [TestCase(1f, 5f)]
-    [TestCase(0.5f, 2f)]
-    [TestCase(5f, 10f)]
-    public void SetSpawnTime_StaysWithinBounds(
-        float minimum, float maximum)
-    {
-        // Arrange
-        SetField("minimumSpawnTime", minimum);
-        SetField("maximumSpawnTime", maximum);
-
-        // Act and Assert
-        for (int i = 0; i < 20; i++)
-        {
-            InvokeMethod("SetTimeUntilNextSpawn");
-
-            Assert.That(
-                GetSpawnTimer(),
-                Is.InRange(minimum, maximum));
-        }
-    }
-
-    // Spawn Timer Tests
+    // Wave State Tests
 
     [Test]
-    public void Update_TimerNotExpired_DoesNotSpawn()
+    public void GetCurrentWave_InitiallyReturnsOne()
+    {
+        Assert.AreEqual(1, spawner.GetCurrentWave());
+    }
+
+    [TestCase(1)]
+    [TestCase(2)]
+    [TestCase(5)]
+    [TestCase(10)]
+    public void GetCurrentWave_ReturnsCurrentWave(int wave)
+    {
+        // Arrange
+        SetField("currentWave", wave);
+
+        // Assert
+        Assert.AreEqual(wave, spawner.GetCurrentWave());
+    }
+
+    [TestCase(true)]
+    [TestCase(false)]
+    public void GetWaveActive_ReturnsCurrentStatus(
+        bool active)
+    {
+        // Arrange
+        SetField("isWaveActive", active);
+
+        // Assert
+        Assert.AreEqual(active, spawner.GetWaveActive());
+    }
+
+    // Wave Spawning Tests
+
+    [Test]
+    public void SpawnWave_ActivatesWave()
+    {
+        // Arrange
+        SetField("waveEnemyTotalCount", 1);
+
+        IEnumerator routine =
+            (IEnumerator)InvokeMethod("SpawnWave");
+
+        // Act
+        routine.MoveNext();
+
+        // Assert
+        Assert.IsTrue(spawner.GetWaveActive());
+    }
+
+    [Test]
+    public void SpawnWave_WaitsBeforeSpawning()
+    {
+        // Arrange
+        SetField("waveEnemyTotalCount", 1);
+
+        IEnumerator routine =
+            (IEnumerator)InvokeMethod("SpawnWave");
+
+        // Act
+        bool waiting = routine.MoveNext();
+
+        // Assert
+        Assert.IsTrue(waiting);
+        Assert.IsInstanceOf<WaitForSeconds>(
+            routine.Current);
+
+        Assert.AreEqual(0, pool.CountActive);
+    }
+
+    [TestCase(1)]
+    [TestCase(5)]
+    [TestCase(11)]
+    public void SpawnWave_SpawnsRequiredEnemyCount(
+        int count)
+    {
+        // Arrange
+        SetField("waveEnemyTotalCount", count);
+
+        IEnumerator routine =
+            (IEnumerator)InvokeMethod("SpawnWave");
+
+        // Act
+        for (int i = 0; i < count; i++)
+        {
+            Assert.IsTrue(routine.MoveNext());
+        }
+
+        Assert.IsFalse(routine.MoveNext());
+
+        // Assert
+        Assert.AreEqual(count, pool.CountActive);
+        Assert.AreEqual(count, enemies.Count);
+        Assert.IsFalse(spawner.GetWaveActive());
+    }
+
+    [Test]
+    public void SpawnWave_ZeroEnemies_CompletesImmediately()
+    {
+        // Arrange
+        SetField("waveEnemyTotalCount", 0);
+
+        IEnumerator routine =
+            (IEnumerator)InvokeMethod("SpawnWave");
+
+        // Act
+        bool result = routine.MoveNext();
+
+        // Assert
+        Assert.IsFalse(result);
+        Assert.AreEqual(0, pool.CountActive);
+        Assert.IsFalse(spawner.GetWaveActive());
+    }
+
+    // Missing Enemy Type Tests
+
+    [Test]
+    public void SpawnEnemy_NoAvailableTypes_DoesNotSpawn()
     {
         // Arrange
         SetField(
-            "timeUntilNextSpawn",
-            Time.deltaTime + 1f);
+            "availableTypes",
+            new List<EnemySpawner.EnemyType>());
 
         // Act
-        InvokeMethod("Update");
+        InvokeMethod("SpawnEnemy");
 
         // Assert
         Assert.AreEqual(0, pool.CountActive);
     }
 
-    [TestCase(0f)]
-    [TestCase(-0.1f)]
-    [TestCase(-5f)]
-    public void Update_TimerExpired_SpawnsEnemy(
-        float timer)
-    {
-        // Arrange
-        SetField("timeUntilNextSpawn", timer);
-
-        // Act
-        InvokeMethod("Update");
-
-        // Assert
-        Assert.AreEqual(1, pool.CountActive);
-    }
-
     [Test]
-    public void Update_AfterSpawning_ResetsTimer()
+    public void SpawnEnemy_NullAvailableTypes_DoesNotSpawn()
     {
         // Arrange
-        SetField("timeUntilNextSpawn", 0f);
+        SetField("availableTypes", null);
 
         // Act
-        InvokeMethod("Update");
+        InvokeMethod("SpawnEnemy");
 
         // Assert
-        Assert.AreEqual(
-            2f, GetSpawnTimer(), 0.0001f);
+        Assert.AreEqual(0, pool.CountActive);
     }
 
     // Spawn Position Tests
@@ -237,12 +317,14 @@ public class EnemySpawnerTest
     [Test]
     public void SpawnEnemy_ActivatesEnemy()
     {
+        // Act
         InvokeMethod("SpawnEnemy");
 
+        // Assert
         Assert.IsTrue(enemies[0].activeSelf);
     }
 
-    // Object Pool Integration Tests
+    // Object Pool Tests
 
     [TestCase(1)]
     [TestCase(5)]
@@ -280,6 +362,38 @@ public class EnemySpawnerTest
         Assert.IsTrue(originalEnemy.activeSelf);
     }
 
+    // Enemy Type Tests
+
+    [TestCase(EnemySpawner.EnemyType.ShibaBrown)]
+    [TestCase(EnemySpawner.EnemyType.ShibaYellow)]
+    [TestCase(EnemySpawner.EnemyType.ShibaWhite)]
+    public void SpawnEnemy_UsesConfiguredEnemyType(
+        EnemySpawner.EnemyType enemyType)
+    {
+        // Arrange
+        var pools = new Dictionary<
+            EnemySpawner.EnemyType,
+            ObjectPool<GameObject>>();
+
+        pools.Add(enemyType, pool);
+
+        SetField("enemyPools", pools);
+
+        SetField(
+            "availableTypes",
+            new List<EnemySpawner.EnemyType>
+            {
+                enemyType
+            });
+
+        // Act
+        InvokeMethod("SpawnEnemy");
+
+        // Assert
+        Assert.AreEqual(1, pool.CountActive);
+        Assert.IsTrue(enemies[0].activeSelf);
+    }
+
     // Reflection Helpers
 
     private void SetField(string name, object value)
@@ -294,19 +408,7 @@ public class EnemySpawnerTest
         field.SetValue(spawner, value);
     }
 
-    private float GetSpawnTimer()
-    {
-        FieldInfo field = typeof(EnemySpawner).GetField(
-            "timeUntilNextSpawn",
-            BindingFlags.Instance |
-            BindingFlags.NonPublic);
-
-        Assert.IsNotNull(field);
-
-        return (float)field.GetValue(spawner);
-    }
-
-    private void InvokeMethod(string name)
+    private object InvokeMethod(string name)
     {
         MethodInfo method =
             typeof(EnemySpawner).GetMethod(
@@ -316,6 +418,6 @@ public class EnemySpawnerTest
 
         Assert.IsNotNull(method, "Missing method: " + name);
 
-        method.Invoke(spawner, null);
+        return method.Invoke(spawner, null);
     }
 }

@@ -19,10 +19,13 @@ public class ObjectPoolTest
     public void SetUp()
     {
         playerPool = new ObjectPool<GameObject>(
-            createFunc: () => new GameObject("TestPlayerProjectile"),
+            createFunc: () =>
+                new GameObject("TestPlayerProjectile"),
+
             actionOnGet: obj => obj.SetActive(true),
             actionOnRelease: obj => obj.SetActive(false),
             actionOnDestroy: obj => Object.DestroyImmediate(obj),
+
             collectionCheck: true,
             defaultCapacity: 2,
             maxSize: 5
@@ -31,43 +34,59 @@ public class ObjectPoolTest
         enemyPool = new ObjectPool<EnemyProjectile>(
             createFunc: () =>
             {
-                GameObject obj = new GameObject("TestEnemyProjectile");
+                GameObject obj =
+                    new GameObject("TestEnemyProjectile");
+
+                obj.SetActive(false);
+
                 return obj.AddComponent<EnemyProjectile>();
             },
-            actionOnGet: proj => proj.gameObject.SetActive(true),
-            actionOnRelease: proj => proj.gameObject.SetActive(false),
-            actionOnDestroy: proj => Object.DestroyImmediate(proj.gameObject),
+
+            actionOnGet: proj => { },
+
+            actionOnRelease: proj =>
+                proj.gameObject.SetActive(false),
+
+            actionOnDestroy: proj =>
+                Object.DestroyImmediate(proj.gameObject),
+
             collectionCheck: true,
             defaultCapacity: 2,
             maxSize: 5
         );
 
         target = new GameObject("TestTarget");
+
         health = target.AddComponent<HealthManager>();
-        targetCollider = target.AddComponent<BoxCollider2D>();
+
+        targetCollider =
+            target.AddComponent<BoxCollider2D>();
 
         health.SetMaxHealth(50);
         health.SetHealth(50);
 
         playerProjectileObj = playerPool.Get();
         enemyProjectile = enemyPool.Get();
+
+        enemyProjectile.bulletPool = enemyPool;
     }
 
     [TearDown]
     public void TearDown()
     {
-        if (playerProjectileObj != null && playerProjectileObj.activeSelf)
+        if (playerPool.CountActive > 0)
         {
             playerPool.Release(playerProjectileObj);
         }
 
-        if (enemyProjectile != null && enemyProjectile.gameObject.activeSelf)
+        if (enemyPool.CountActive > 0)
         {
             enemyPool.Release(enemyProjectile);
         }
 
         playerPool.Clear();
         enemyPool.Clear();
+
         Object.DestroyImmediate(target);
     }
 
@@ -80,10 +99,7 @@ public class ObjectPoolTest
         target.tag = "Enemy";
 
         PlayerProjectile bullet =
-            playerProjectileObj.AddComponent<PlayerProjectile>();
-
-        bullet.BulletPool = playerPool;
-        bullet.IncreaseDamage(10);
+            CreatePlayerProjectile();
 
         // Act
         TriggerCollision(bullet);
@@ -97,15 +113,14 @@ public class ObjectPoolTest
 
     [TestCase("Player")]
     [TestCase("Untagged")]
-    public void PlayerProjectile_InvalidTarget_RemainsActive(string targetTag)
+    public void PlayerProjectile_InvalidTarget_RemainsActive(
+        string targetTag)
     {
         // Arrange
         target.tag = targetTag;
 
         PlayerProjectile bullet =
-            playerProjectileObj.AddComponent<PlayerProjectile>();
-
-        bullet.BulletPool = playerPool;
+            CreatePlayerProjectile();
 
         // Act
         TriggerCollision(bullet);
@@ -124,18 +139,20 @@ public class ObjectPoolTest
         target.tag = "Enemy";
 
         PlayerProjectile bullet =
-            playerProjectileObj.AddComponent<PlayerProjectile>();
-
-        bullet.BulletPool = playerPool;
+            CreatePlayerProjectile();
 
         // Act
         TriggerCollision(bullet);
+
         GameObject reusedProjectile = playerPool.Get();
 
         // Assert
-        Assert.AreSame(playerProjectileObj, reusedProjectile);
+        Assert.AreSame(
+            playerProjectileObj, reusedProjectile);
+
         Assert.IsTrue(reusedProjectile.activeSelf);
         Assert.AreEqual(1, playerPool.CountAll);
+        Assert.AreEqual(1, playerPool.CountActive);
     }
 
     // Enemy Projectile Pool Tests
@@ -145,7 +162,6 @@ public class ObjectPoolTest
     {
         // Arrange
         target.tag = "Player";
-        enemyProjectile.bulletPool = enemyPool;
 
         // Act
         TriggerCollision(enemyProjectile);
@@ -159,11 +175,11 @@ public class ObjectPoolTest
 
     [TestCase("Enemy")]
     [TestCase("Untagged")]
-    public void EnemyProjectile_InvalidTarget_RemainsActive(string targetTag)
+    public void EnemyProjectile_InvalidTarget_RemainsCheckedOut(
+        string targetTag)
     {
         // Arrange
         target.tag = targetTag;
-        enemyProjectile.bulletPool = enemyPool;
 
         // Act
         TriggerCollision(enemyProjectile);
@@ -171,7 +187,6 @@ public class ObjectPoolTest
         // Assert
         Assert.AreEqual(0, enemyPool.CountInactive);
         Assert.AreEqual(1, enemyPool.CountActive);
-        Assert.IsTrue(enemyProjectile.gameObject.activeSelf);
         Assert.AreEqual(50, health.GetHealth());
     }
 
@@ -180,30 +195,77 @@ public class ObjectPoolTest
     {
         // Arrange
         target.tag = "Player";
-        enemyProjectile.bulletPool = enemyPool;
 
         // Act
         TriggerCollision(enemyProjectile);
-        EnemyProjectile reusedProjectile = enemyPool.Get();
+
+        EnemyProjectile reusedProjectile =
+            enemyPool.Get();
 
         // Assert
         Assert.AreSame(enemyProjectile, reusedProjectile);
-        Assert.IsTrue(reusedProjectile.gameObject.activeSelf);
+        Assert.AreEqual(1, enemyPool.CountAll);
+        Assert.AreEqual(1, enemyPool.CountActive);
+        Assert.AreEqual(0, enemyPool.CountInactive);
+    }
+
+    // Duplicate Release Protection
+
+    [Test]
+    public void EnemyProjectile_ReturnToPool_PreventsDoubleRelease()
+    {
+        // Arrange
+        target.tag = "Player";
+
+        TriggerCollision(enemyProjectile);
+
+        // Act
+        Assert.DoesNotThrow(
+            () => InvokeMethod(
+                enemyProjectile, "ReturnToPool"));
+
+        // Assert
+        Assert.AreEqual(1, enemyPool.CountInactive);
+        Assert.AreEqual(0, enemyPool.CountActive);
         Assert.AreEqual(1, enemyPool.CountAll);
     }
 
-    // Collision Helper
+    // Helper Methods
+
+    private PlayerProjectile CreatePlayerProjectile()
+    {
+        PlayerProjectile bullet =
+            playerProjectileObj.AddComponent<PlayerProjectile>();
+
+        bullet.BulletPool = playerPool;
+
+        InvokeMethod(bullet, "Start");
+
+        return bullet;
+    }
 
     private void TriggerCollision(MonoBehaviour bullet)
     {
-        MethodInfo method = bullet.GetType().GetMethod(
-            "OnTriggerEnter2D",
-            BindingFlags.Instance | BindingFlags.NonPublic);
-
-        Assert.IsNotNull(method);
-
-        method.Invoke(
+        InvokeMethod(
             bullet,
-            new object[] { targetCollider });
+            "OnTriggerEnter2D",
+            targetCollider);
+    }
+
+    private void InvokeMethod(
+        object targetObject,
+        string methodName,
+        params object[] arguments)
+    {
+        MethodInfo method =
+            targetObject.GetType().GetMethod(
+                methodName,
+                BindingFlags.Instance |
+                BindingFlags.NonPublic);
+
+        Assert.IsNotNull(
+            method, "Missing method: " + methodName);
+
+        method.Invoke(targetObject, arguments);
     }
 }

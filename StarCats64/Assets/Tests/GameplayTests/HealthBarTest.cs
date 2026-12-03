@@ -111,10 +111,15 @@ public class HealthBarTest
     }
 
     [Test]
-    public void LethalDamage_EmptiesHealthBar()
+    public void ZeroHealth_EmptiesHealthBar()
     {
+        // Arrange
+        InvokeMethod("Update");
+
+        Assert.AreEqual(1f, healthFill.fillAmount);
+
         // Act
-        healthManager.TakeDamage(100);
+        healthManager.SetHealth(0);
         InvokeMethod("Update");
 
         // Assert

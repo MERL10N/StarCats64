@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Events;
 using System.Reflection;
 
 public class SaveProgressTest
@@ -8,6 +9,8 @@ public class SaveProgressTest
     private const string StartingKey = "StartingLevel";
 
     private GameObject managerObject;
+    private ReferenceManager referenceManager;
+    private ReferenceManager originalReference;
 
     private bool hadUnlockedKey;
     private bool hadStartingKey;
@@ -20,6 +23,7 @@ public class SaveProgressTest
     public void SetUp()
     {
         // Preserve existing save data.
+
         hadUnlockedKey = PlayerPrefs.HasKey(UnlockedKey);
         hadStartingKey = PlayerPrefs.HasKey(StartingKey);
 
@@ -27,11 +31,85 @@ public class SaveProgressTest
         originalStarting = PlayerPrefs.GetInt(StartingKey);
         originalTimeScale = Time.timeScale;
 
+        originalReference = ReferenceManager.Instance;
+
         PlayerPrefs.DeleteKey(UnlockedKey);
         PlayerPrefs.DeleteKey(StartingKey);
 
-        managerObject = new GameObject("TestLevelManager");
         Time.timeScale = 1f;
+
+        // Create isolated gameplay dependencies.
+
+        managerObject = new GameObject("TestLevelManager");
+        managerObject.SetActive(false);
+
+        referenceManager =
+            managerObject.AddComponent<ReferenceManager>();
+
+        PauseManager pauseManager =
+            managerObject.AddComponent<PauseManager>();
+
+        DialogueManager dialogueManager =
+            managerObject.AddComponent<DialogueManager>();
+
+        HealthManager healthManager =
+            managerObject.AddComponent<HealthManager>();
+
+        GameObject rocket = new GameObject("TestRocket");
+        rocket.transform.SetParent(managerObject.transform);
+
+        TestWeapon weapon =
+            rocket.AddComponent<TestWeapon>();
+
+        GameObject dialogueBox =
+            new GameObject("TestDialogueBox");
+
+        dialogueBox.transform.SetParent(
+            managerObject.transform);
+
+        GameObject pauseMenu =
+            new GameObject("TestPauseMenu");
+
+        pauseMenu.transform.SetParent(
+            managerObject.transform);
+
+        // Configure pause manager.
+
+        pauseManager.rocket = rocket;
+        pauseManager.pauseMenu = pauseMenu;
+
+        pauseManager.pausedEvent = new UnityEvent();
+        pauseManager.resumedEvent = new UnityEvent();
+
+        SetPrivateField(
+            pauseManager, "DialogueBox", dialogueBox);
+
+        // Configure health and ammunition.
+
+        healthManager.SetMaxHealth(50);
+        healthManager.SetHealth(50);
+
+        weapon.hasInfiniteAmmo = false;
+        weapon.currentAmmo = 5;
+
+        // Configure dialogue without starting coroutines.
+
+        dialogueManager.dialogueAssetList =
+            new TextAsset[0];
+
+        SetPrivateField(
+            dialogueManager,
+            "referenceManager",
+            referenceManager);
+
+        // Register dependencies.
+
+        referenceManager.PauseManager = pauseManager;
+        referenceManager.DialogueManager = dialogueManager;
+        referenceManager.HealthManager = healthManager;
+        referenceManager.playerRocket = weapon;
+
+        SetReferenceInstance(referenceManager);
     }
 
     [TearDown]
@@ -39,7 +117,8 @@ public class SaveProgressTest
     {
         Object.DestroyImmediate(managerObject);
 
-        // Restore existing save data.
+        // Restore original save data.
+
         if (hadUnlockedKey)
             PlayerPrefs.SetInt(UnlockedKey, originalUnlocked);
         else
@@ -51,6 +130,9 @@ public class SaveProgressTest
             PlayerPrefs.DeleteKey(StartingKey);
 
         PlayerPrefs.Save();
+
+        SetReferenceInstance(originalReference);
+
         Time.timeScale = originalTimeScale;
     }
 
@@ -147,6 +229,7 @@ public class SaveProgressTest
 
         // Assert
         Assert.AreEqual(1, manager.CurrentLevel);
+
         Assert.AreEqual(
             2, PlayerPrefs.GetInt(UnlockedKey));
     }
@@ -198,6 +281,7 @@ public class SaveProgressTest
         // Assert
         Assert.AreEqual(2, manager.CurrentLevel);
         Assert.AreEqual(1f, Time.timeScale);
+
         Assert.AreEqual(
             2, PlayerPrefs.GetInt(UnlockedKey));
     }
@@ -209,6 +293,8 @@ public class SaveProgressTest
         LevelManager manager =
             managerObject.AddComponent<LevelManager>();
 
+        referenceManager.LevelManager = manager;
+
         MethodInfo awake = typeof(LevelManager).GetMethod(
             "Awake",
             BindingFlags.Instance | BindingFlags.NonPublic);
@@ -218,5 +304,34 @@ public class SaveProgressTest
         awake.Invoke(manager, null);
 
         return manager;
+    }
+
+    // Reflection Helpers
+
+    private void SetPrivateField(
+        object target, string name, object value)
+    {
+        FieldInfo field = target.GetType().GetField(
+            name,
+            BindingFlags.Instance |
+            BindingFlags.NonPublic);
+
+        Assert.IsNotNull(field, "Missing field: " + name);
+
+        field.SetValue(target, value);
+    }
+
+    private void SetReferenceInstance(
+        ReferenceManager instance)
+    {
+        PropertyInfo property =
+            typeof(ReferenceManager).GetProperty(
+                "Instance",
+                BindingFlags.Static |
+                BindingFlags.Public);
+
+        Assert.IsNotNull(property);
+
+        property.SetValue(null, instance);
     }
 }

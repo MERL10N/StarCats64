@@ -37,6 +37,8 @@ public class BoostManagerTest
         manager.speedBoost = speedPrefab;
         manager.dmgBoost = damagePrefab;
 
+        manager.interval = 5f;
+
         InvokeMethod("Start");
     }
 
@@ -56,12 +58,22 @@ public class BoostManagerTest
         Random.state = originalRandomState;
     }
 
-    // Initialization Test
+    // Initialization Tests
 
-    [Test]
-    public void Start_InitializesTimerToFiveSeconds()
+    [TestCase(1f)]
+    [TestCase(5f)]
+    [TestCase(10f)]
+    public void Start_InitializesTimerToConfiguredInterval(
+        float interval)
     {
-        Assert.AreEqual(5f, GetTimer());
+        // Arrange
+        manager.interval = interval;
+
+        // Act
+        InvokeMethod("Start");
+
+        // Assert
+        Assert.AreEqual(interval, GetTimer());
     }
 
     // Boost Selection Tests
@@ -153,17 +165,21 @@ public class BoostManagerTest
         Assert.AreEqual(1, GetSpawnedBoosts().Count);
     }
 
-    [Test]
-    public void Update_AfterSpawn_ResetsTimer()
+    [TestCase(1f)]
+    [TestCase(5f)]
+    [TestCase(10f)]
+    public void Update_AfterSpawn_ResetsToConfiguredInterval(
+        float interval)
     {
         // Arrange
+        manager.interval = interval;
         SetTimer(0f);
 
         // Act
         InvokeMethod("Update");
 
         // Assert
-        Assert.AreEqual(5f, GetTimer());
+        Assert.AreEqual(interval, GetTimer());
     }
 
     // Spawn Position Tests
@@ -270,6 +286,8 @@ public class BoostManagerTest
     public void Update_AfterSpawn_DoesNotImmediatelySpawnAgain()
     {
         // Arrange
+        manager.interval = Time.deltaTime + 5f;
+
         SetTimer(0f);
         InvokeMethod("Update");
 
