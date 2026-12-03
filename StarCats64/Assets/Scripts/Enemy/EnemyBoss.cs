@@ -97,6 +97,7 @@ public class EnemyBoss : Enemy
     {
         if (bossRocketPool == null || rocketFirePoints == null)
             return;
+        
         foreach(Transform firePoint in rocketFirePoints)
         {
             if (!firePoint)
@@ -112,18 +113,56 @@ public class EnemyBoss : Enemy
         }
     }
 
+    /*
     private void FireLaser()
     {
         if (bossLaserPool == null || laserFirePoint == null)
             return;
         GameObject laser = bossLaserPool.Get();
-        laser.transform.SetPositionAndRotation(laserFirePoint.position, laserFirePoint.rotation);
+        laser.transform.position = laserFirePoint.position;
+        laser.transform.rotation = laserFirePoint.rotation;
+    }
+    */
+    private void FireLaser()
+    {
+        if (bossLaserPool == null || laserFirePoint == null)
+            return;
 
-        if (laser.TryGetComponent(out Rigidbody2D rb2D))
+        GameObject cannonEffect = bossLaserPool.Get();
+        cannonEffect.transform.SetParent(laserFirePoint, worldPositionStays: false);
+        cannonEffect.transform.SetLocalPositionAndRotation(
+            Vector3.zero,
+            Quaternion.Euler(0f, 0f, -90f)
+        );
+        cannonEffect.transform.localScale = new Vector3(100f, 100f, 0f);
+
+        if (cannonEffect.TryGetComponent(out Rigidbody2D rb))
         {
-            rb2D.linearVelocity = -laserFirePoint.up;
+            rb.linearVelocity = Vector2.zero;
+        }
+
+        StartCoroutine(ReleaseLaserAfterDuration(cannonEffect, 2.5f));
+    }
+
+
+    private IEnumerator ReleaseLaserAfterDuration(GameObject cannonEffect, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+
+        if (cannonEffect == null)
+            yield break;
+
+        if (cannonEffect.transform.parent == laserFirePoint)
+        {
+            cannonEffect.transform.SetParent(null);
+        }
+
+        if (cannonEffect.activeSelf && bossLaserPool != null)
+        {
+            bossLaserPool.Release(cannonEffect);
         }
     }
+
     
     private IEnumerator ExplodeRoutine(GameObject rocket, float delay)
     {
@@ -163,5 +202,4 @@ public class EnemyBoss : Enemy
             Instantiate(spriteExplosionPrefab, transform.position, transform.rotation);
         }
     }
-
 }
