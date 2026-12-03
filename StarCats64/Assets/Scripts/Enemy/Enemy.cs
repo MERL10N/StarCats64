@@ -17,6 +17,7 @@ public class Enemy : MonoBehaviour
 
     public IObjectPool<GameObject> enemyPool;
     private ReferenceManager referenceManager;
+    private AudioManager audioManager;
     private ScoreManager scoreManager;
     private EnemySpawner spawner;
     private bool hasBeenReleased;
@@ -150,6 +151,8 @@ public class Enemy : MonoBehaviour
 
     public void Dies()
     {
+        audioManager =referenceManager.AudioManager;
+        audioManager.PlayExplode(audioManager.explodeSource.clip);
         if (hasBeenReleased)
             return;
 

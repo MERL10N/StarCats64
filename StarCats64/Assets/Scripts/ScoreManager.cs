@@ -17,6 +17,12 @@ public class ScoreManager : MonoBehaviour
         UpdateScoreText();
     }
 
+    public void DecreaseScore(int points)
+    {
+        if (score >= points) score -= points;
+        UpdateScoreText();
+    }
+
     public void ResetScore()
     {
         score = 0;
