@@ -5,22 +5,22 @@ using UnityEngine.Pool;
 
 public class Enemy : MonoBehaviour
 {
-    public StateMachine stateMachine { get; private set; }
-    public SpriteRenderer spriteRenderer { get; private set; }
+    public StateMachine stateMachine { get; protected set; }
+    public SpriteRenderer spriteRenderer { get; protected set; }
 
     public Transform target;
 
     public float moveSpeed = 0.2f;
     public float angleOfRotation = 30f;
 
-    public HealthManager healthManager { get; private set; }
+    public HealthManager healthManager { get; protected set; }
 
-    public IObjectPool<GameObject> enemyPool;
-    private ReferenceManager referenceManager;
-    private AudioManager audioManager;
-    private ScoreManager scoreManager;
-    private EnemySpawner spawner;
-    private bool hasBeenReleased;
+    protected IObjectPool<GameObject> enemyPool;
+    protected ReferenceManager referenceManager;
+    protected AudioManager audioManager;
+    protected ScoreManager scoreManager;
+    protected EnemySpawner spawner;
+    protected bool hasBeenReleased;
     private Rigidbody2D rb2d;
 
     [Header("Shooting")]
@@ -35,8 +35,8 @@ public class Enemy : MonoBehaviour
     private static ObjectPool<EnemyProjectile> sharedBulletPool;
 
     [SerializeField]
-    private GameObject spriteExplosionPrefab;
     private UnityEvent clearEnemy;
+    protected GameObject spriteExplosionPrefab;
 
     public void SetPool(ObjectPool<GameObject> pool)
     {
@@ -48,7 +48,7 @@ public class Enemy : MonoBehaviour
         spawner = enemySpawner;
     }
 
-    private void Awake()
+    protected virtual void Awake()
     {
         referenceManager = ReferenceManager.Instance;
         rb2d = GetComponent<Rigidbody2D>();
@@ -60,7 +60,7 @@ public class Enemy : MonoBehaviour
 
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         hasBeenReleased = false;
         nextFireTime = Time.time + 0.5f;
@@ -84,7 +84,7 @@ public class Enemy : MonoBehaviour
         stateMachine.ChangeState(new ChaseState(this));
     }
 
-    private void Start()
+    protected virtual void Start()
     {
         referenceManager = ReferenceManager.Instance;
         if (referenceManager != null)
@@ -112,7 +112,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         stateMachine.Start();
     }
@@ -149,7 +149,7 @@ public class Enemy : MonoBehaviour
         StopAllCoroutines();
     }
 
-    public void Dies()
+    public virtual void Dies()
     {
         audioManager =referenceManager.AudioManager;
         audioManager.PlayExplode(audioManager.explodeSource.clip);
