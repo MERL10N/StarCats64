@@ -47,8 +47,7 @@ public class DialogueManager : MonoBehaviour
         PauseEvent.AddListener(onPauseTrigger);
         ResumeEvent.AddListener(onResumeTrigger);
 
-        startDialogue(dialogueTextAsset);
-        next = InputSystem.actions.FindAction("Jump");
+        StartNextStory();
         timer = 5f;
         
     }
