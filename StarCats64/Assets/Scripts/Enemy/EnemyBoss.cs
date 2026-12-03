@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -35,11 +34,6 @@ public class EnemyBoss : Enemy
 
     private HealthManager healthManager;
 
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-
     protected override void Start()
     {
         base.Start();
@@ -54,6 +48,7 @@ public class EnemyBoss : Enemy
         base.OnEnable();
         
         anchorPosition = transform.position;
+        transform.rotation = Quaternion.Euler(0f, 0f, 0f);
         patrolDirection = 1;
         nextRocketTime = Time.time + rocketCoolDown;
         nextLaserTime = Time.time + laserCoolDown;
@@ -75,6 +70,7 @@ public class EnemyBoss : Enemy
         float targetX = anchorPosition.x + patrolDirection * patrolRange;
         float nextX   = Mathf.MoveTowards(transform.position.x, targetX, patrolSpeed * Time.deltaTime);
         transform.position = new Vector3(nextX, transform.position.y, transform.position.z);
+        transform.rotation = Quaternion.Euler(0f, 0f, 0f);
         
         if (Mathf.Approximately(transform.position.x, targetX))
         {
