@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CoverageReport scope="Summary">
+  <Summary>
+    <Generatedon>12/6/2026 - 11:02:00 PM</Generatedon>
+    <Parser>MultiReportParser (2x OpenCoverParser)</Parser>
+    <Assemblies>5</Assemblies>
+    <Classes>71</Classes>
+    <Files>68</Files>
+    <Coveredlines>3069</Coveredlines>
+    <Uncoveredlines>744</Uncoveredlines>
+    <Coverablelines>3813</Coverablelines>
+    <Totallines>8506</Totallines>
+    <Linecoverage>80.4</Linecoverage>
+    <Coveredbranches>0</Coveredbranches>
+    <Totalbranches>0</Totalbranches>
+    <Coveredmethods>478</Coveredmethods>
+    <Totalmethods>570</Totalmethods>
+    <Methodcoverage>83.8</Methodcoverage>
+  </Summary>
+  <Coverage>
+    <Assembly name="Assembly-CSharp" classes="2" coverage="0" coveredlines="0" coverablelines="64" totallines="120" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="10" methodcoverage="0">
+      <Class name="BasicInkExample" coverage="0" coveredlines="0" coverablelines="60" totallines="110" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="8" methodcoverage="0" />
+      <Class name="QuitGameOnKeypress" coverage="0" coveredlines="0" coverablelines="4" totallines="10" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="2" methodcoverage="0" />
+    </Assembly>
+    <Assembly name="Assembly-CSharp-Editor" classes="1" coverage="0" coveredlines="0" coverablelines="14" totallines="26" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="3" methodcoverage="0">
+      <Class name="BasicInkExampleEditor" coverage="0" coveredlines="0" coverablelines="14" totallines="26" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="3" methodcoverage="0" />
+    </Assembly>
+    <Assembly name="Gameplay" classes="38" coverage="52.9" coveredlines="736" coverablelines="1389" totallines="2701" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="151" totalmethods="229" methodcoverage="65.9">
+      <Class name="AmmoUI" coverage="0" coveredlines="0" coverablelines="10" totallines="29" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="2" methodcoverage="0" />
+      <Class name="AttackState" coverage="100" coveredlines="18" coverablelines="18" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="AudioManager" coverage="76.9" coveredlines="20" coverablelines="26" totallines="57" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="Boost" coverage="0" coveredlines="0" coverablelines="12" totallines="30" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="2" methodcoverage="0" />
+      <Class name="BoostManager" coverage="100" coveredlines="22" coverablelines="22" totallines="50" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="BossObjective" coverage="100" coveredlines="11" coverablelines="11" totallines="24" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="ChaseState" coverage="100" coveredlines="21" coverablelines="21" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="DamageBoost" coverage="100" coveredlines="6" coverablelines="6" totallines="14" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="DeathState" coverage="66.6" coveredlines="6" coverablelines="9" totallines="89" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="3" methodcoverage="66.6" />
+      <Class name="Destroyer" coverage="0" coveredlines="0" coverablelines="4" totallines="10" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="2" methodcoverage="0" />
+      <Class name="DialogueManager" coverage="20.6" coveredlines="13" coverablelines="63" totallines="126" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="9" methodcoverage="44.4" />
+      <Class name="Enemy" coverage="52.2" coveredlines="59" coverablelines="113" totallines="184" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="19" methodcoverage="78.9" />
+      <Class name="EnemyBoss" coverage="31.7" coveredlines="41" coverablelines="129" totallines="209" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="12" methodcoverage="33.3" />
+      <Class name="EnemyBossLaser" coverage="61.8" coveredlines="34" coverablelines="55" totallines="84" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="6" methodcoverage="66.6" />
+      <Class name="EnemyProjectile" coverage="35.4" coveredlines="22" coverablelines="62" totallines="93" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="10" methodcoverage="50" />
+      <Class name="EnemyRocket" coverage="69.6" coveredlines="23" coverablelines="33" totallines="52" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="8" methodcoverage="87.5" />
+      <Class name="EnemySpawner" coverage="70.4" coveredlines="74" coverablelines="105" totallines="190" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="12" methodcoverage="66.6" />
+      <Class name="HealthBarUI" coverage="61.9" coveredlines="13" coverablelines="21" totallines="47" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="4" methodcoverage="75" />
+      <Class name="HealthBoost" coverage="100" coveredlines="6" coverablelines="6" totallines="15" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="HealthManager" coverage="82.8" coveredlines="29" coverablelines="35" totallines="63" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="9" methodcoverage="77.7" />
+      <Class name="KillObjective" coverage="100" coveredlines="20" coverablelines="20" totallines="36" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="LevelManager" coverage="62.1" coveredlines="97" coverablelines="156" totallines="269" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="18" methodcoverage="72.2" />
+      <Class name="LevelsMode" coverage="96.3" coveredlines="53" coverablelines="55" totallines="99" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="11" totalmethods="11" methodcoverage="100" />
+      <Class name="MainGun" coverage="0" coveredlines="0" coverablelines="43" totallines="85" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="5" methodcoverage="0" />
+      <Class name="MainMenuManager" coverage="0" coveredlines="0" coverablelines="32" totallines="69" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="5" methodcoverage="0" />
+      <Class name="PauseListener" coverage="0" coveredlines="0" coverablelines="13" totallines="32" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="3" methodcoverage="0" />
+      <Class name="PauseManager" coverage="43.9" coveredlines="18" coverablelines="41" totallines="70" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="7" methodcoverage="57.1" />
+      <Class name="PlayerProjectile" coverage="44.8" coveredlines="26" coverablelines="58" totallines="76" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="5" methodcoverage="100" />
+      <Class name="ReferenceManager" coverage="8.3" coveredlines="1" coverablelines="12" totallines="37" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="2" totalmethods="5" methodcoverage="40" />
+      <Class name="RocketLauncher" coverage="0" coveredlines="0" coverablelines="48" totallines="96" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="5" methodcoverage="0" />
+      <Class name="RocketProjectile" coverage="68.7" coveredlines="22" coverablelines="32" totallines="50" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="8" methodcoverage="87.5" />
+      <Class name="ScoreManager" coverage="68.1" coveredlines="15" coverablelines="22" totallines="39" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="6" methodcoverage="66.6" />
+      <Class name="Scroller" coverage="60" coveredlines="3" coverablelines="5" totallines="16" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="2" methodcoverage="50" />
+      <Class name="ShieldManager" coverage="68.9" coveredlines="20" coverablelines="29" totallines="50" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="5" totalmethods="8" methodcoverage="62.5" />
+      <Class name="ShipMovement" coverage="52.6" coveredlines="10" coverablelines="19" totallines="38" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="6" methodcoverage="66.6" />
+      <Class name="SpeedBoost" coverage="100" coveredlines="3" coverablelines="3" totallines="12" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="1" totalmethods="1" methodcoverage="100" />
+      <Class name="StateMachine" coverage="100" coveredlines="8" coverablelines="8" totallines="18" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="4" methodcoverage="100" />
+      <Class name="Weapon" coverage="68.7" coveredlines="22" coverablelines="32" totallines="65" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="4" totalmethods="5" methodcoverage="80" />
+    </Assembly>
+    <Assembly name="GameplayTests" classes="29" coverage="99.5" coveredlines="2333" coverablelines="2343" totallines="5971" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="327" totalmethods="327" methodcoverage="100">
+      <Class name="AudioManagerTest" coverage="100" coveredlines="67" coverablelines="67" totallines="170" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="BoostManagerTest" coverage="100" coveredlines="146" coverablelines="146" totallines="364" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="19" totalmethods="19" methodcoverage="100" />
+      <Class name="BoostTest" coverage="100" coveredlines="85" coverablelines="85" totallines="211" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="DialogueManagerTest" coverage="100" coveredlines="35" coverablelines="35" totallines="107" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="EnemyBossLaserTest" coverage="100" coveredlines="66" coverablelines="66" totallines="137" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="9" totalmethods="9" methodcoverage="100" />
+      <Class name="EnemyBossTest" coverage="100" coveredlines="98" coverablelines="98" totallines="327" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="14" methodcoverage="100" />
+      <Class name="EnemyLifecycleTest" coverage="100" coveredlines="48" coverablelines="48" totallines="102" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="EnemyObjectPoolTest" coverage="100" coveredlines="104" coverablelines="104" totallines="207" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="10" totalmethods="10" methodcoverage="100" />
+      <Class name="EnemyRocketTest" coverage="100" coveredlines="47" coverablelines="47" totallines="100" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="EnemySpawnerTest" coverage="100" coveredlines="213" coverablelines="213" totallines="561" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="26" totalmethods="26" methodcoverage="100" />
+      <Class name="EnemyStateTest" coverage="100" coveredlines="104" coverablelines="104" totallines="265" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
+      <Class name="EnemyTest" coverage="100" coveredlines="44" coverablelines="44" totallines="148" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+      <Class name="HealthBarTest" coverage="100" coveredlines="91" coverablelines="91" totallines="237" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="14" methodcoverage="100" />
+      <Class name="HealthManagerTest" coverage="100" coveredlines="76" coverablelines="76" totallines="236" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="11" totalmethods="11" methodcoverage="100" />
+      <Class name="LevelManagerBehaviorTest" coverage="95.9" coveredlines="142" coverablelines="148" totallines="342" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="12" totalmethods="12" methodcoverage="100" />
+      <Class name="LevelObjectiveTest" coverage="100" coveredlines="104" coverablelines="104" totallines="207" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="14" totalmethods="14" methodcoverage="100" />
+      <Class name="LevelsModeTests" coverage="100" coveredlines="51" coverablelines="51" totallines="90" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="ObjectPoolTest" coverage="100" coveredlines="112" coverablelines="112" totallines="271" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="12" totalmethods="12" methodcoverage="100" />
+      <Class name="PauseManagerTest" coverage="98.1" coveredlines="106" coverablelines="108" totallines="247" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
+      <Class name="ProjectileTest" coverage="100" coveredlines="145" coverablelines="145" totallines="348" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="15" totalmethods="15" methodcoverage="100" />
+      <Class name="RocketProjectileTest" coverage="100" coveredlines="47" coverablelines="47" totallines="104" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="SaveProgressTest" coverage="98.4" coveredlines="126" coverablelines="128" totallines="337" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="13" totalmethods="13" methodcoverage="100" />
+      <Class name="ScoreManagerTest" coverage="100" coveredlines="64" coverablelines="64" totallines="176" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="12" totalmethods="12" methodcoverage="100" />
+      <Class name="ScrollerTest" coverage="100" coveredlines="21" coverablelines="21" totallines="52" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="3" totalmethods="3" methodcoverage="100" />
+      <Class name="ShieldManagerTest" coverage="100" coveredlines="33" coverablelines="33" totallines="75" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="ShipMovementTest" coverage="100" coveredlines="31" coverablelines="31" totallines="94" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="7" totalmethods="7" methodcoverage="100" />
+      <Class name="StateMachineTest" coverage="100" coveredlines="69" coverablelines="69" totallines="162" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="16" totalmethods="16" methodcoverage="100" />
+      <Class name="TestWeapon" coverage="100" coveredlines="13" coverablelines="13" totallines="147" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="6" totalmethods="6" methodcoverage="100" />
+      <Class name="WeaponTest" coverage="100" coveredlines="45" coverablelines="45" totallines="147" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="8" totalmethods="8" methodcoverage="100" />
+    </Assembly>
+    <Assembly name="Unity.2D.Welcome" classes="1" coverage="0" coveredlines="0" coverablelines="3" totallines="13" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="1" methodcoverage="0">
+      <Class name="Unity.U2D.Welcome.Welcome2DScript" coverage="0" coveredlines="0" coverablelines="3" totallines="13" branchcoverage="" coveredbranches="0" totalbranches="0" coveredmethods="0" totalmethods="1" methodcoverage="0" />
+    </Assembly>
+  </Coverage>
+</CoverageReport>
