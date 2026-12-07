@@ -71,7 +71,7 @@ public class HealthManagerTest
 
         SetPrivateField(
             healthManager,
-            "referenceManaegr",
+            "referenceManager",
             referenceManager);
     }
 

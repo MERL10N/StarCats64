@@ -44,7 +44,10 @@ public abstract class Weapon : MonoBehaviour
             FireWeapon();
         }
 
-        referenceManager.AudioManager.PlaySFX(referenceManager.AudioManager.sfxSource.clip);
+        if (referenceManager && referenceManager.AudioManager.sfxSource)
+        {
+            referenceManager.AudioManager.PlaySFX(referenceManager.AudioManager.sfxSource.clip);
+        }
     }
     protected abstract void FireWeapon();
 

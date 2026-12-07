@@ -80,7 +80,7 @@ public class ProjectileTest
 
         SetPrivateField(
             targetHealth,
-            "referenceManaegr",
+            "referenceManager",
             referenceManager);
 
         releaseCount = 0;

@@ -114,7 +114,7 @@ public class PauseManagerTest
     }
 
     [Test]
-    public void ResumeGame_DoesNotChangeMenuVisibility()
+    public void ResumeGame_ChangeMenuVisibility()
     {
         // Arrange
         pauseManager.PauseGame();
@@ -124,7 +124,7 @@ public class PauseManagerTest
         pauseManager.ResumeGame();
 
         // Assert
-        Assert.IsTrue(pauseMenu.activeSelf);
+        Assert.IsFalse(pauseMenu.activeSelf);
     }
 
     [Test]

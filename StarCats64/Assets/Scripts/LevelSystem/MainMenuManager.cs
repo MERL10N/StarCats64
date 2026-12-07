@@ -47,7 +47,7 @@ public class MainMenuManager : MonoBehaviour
 
     private IEnumerator StartGameplay()
     {
-        isLoading = true;
+        //isLoading = true;
         Time.timeScale = 1f;
 
         yield return SceneManager.LoadSceneAsync(
