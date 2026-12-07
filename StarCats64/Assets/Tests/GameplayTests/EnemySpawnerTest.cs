@@ -420,4 +420,142 @@ public class EnemySpawnerTest
 
         return method.Invoke(spawner, null);
     }
+
+    private GameObject configuredEnemyPrefab;
+    private GameObject configuredEnemy;
+    private GameObject bossPrefab;
+    private GameObject spawnedBoss;
+    private ObjectPool<GameObject> configuredPool;
+    private bool poolDisposed;
+
+    [Test]
+    public void InitializeEnemyPools_AssignsPoolAndSpawnerToEnemy()
+    {
+        // Arrange
+        configuredEnemyPrefab =
+            new GameObject("TestConfiguredEnemyPrefab");
+
+        configuredEnemyPrefab.SetActive(false);
+        configuredEnemyPrefab.AddComponent<Enemy>();
+
+        EnemySpawner.EnemyConfig config =
+            new EnemySpawner.EnemyConfig
+            {
+                enemyType = EnemySpawner.EnemyType.ShibaBrown,
+                enemyPrefab = configuredEnemyPrefab,
+                initialPoolSize = 1
+            };
+
+        SetField("enemyConfigs", new[] { config });
+
+        // Act
+        InvokeMethod("InitializeEnemyPools");
+
+        Dictionary<EnemySpawner.EnemyType, ObjectPool<GameObject>> pools =
+            GetField<Dictionary<EnemySpawner.EnemyType, ObjectPool<GameObject>>>(
+                "enemyPools");
+
+        configuredPool =
+            pools[EnemySpawner.EnemyType.ShibaBrown];
+
+        configuredEnemy = configuredPool.Get();
+
+        Enemy pooledEnemy =
+            configuredEnemy.GetComponentInChildren<Enemy>(true);
+
+        // Assert
+        Assert.IsNotNull(pooledEnemy);
+        Assert.AreSame(configuredPool, GetEnemyPool(pooledEnemy));
+        Assert.AreSame(spawner, GetEnemySpawner(pooledEnemy));
+        Assert.IsFalse(configuredEnemy.activeSelf);
+    }
+
+    [Test]
+    public void ClearAllEnemies_DisposesPoolsAndResetsWave()
+    {
+        // Arrange
+        GameObject pooledEnemy = pool.Get();
+        pool.Release(pooledEnemy);
+
+        var pools =
+            new Dictionary<
+                EnemySpawner.EnemyType,
+                ObjectPool<GameObject>>();
+
+        pools.Add(
+            EnemySpawner.EnemyType.ShibaBrown,
+            pool);
+
+        SetField("enemyPools", pools);
+        SetField("currentWave", 4);
+
+        // Act
+        spawner.ClearAllEnemies();
+        poolDisposed = true;
+
+        // Assert
+        Assert.AreEqual(1, spawner.GetCurrentWave());
+        Assert.IsTrue(pooledEnemy == null);
+    }
+
+    [Test]
+    public void SpawnBoss_SpawnsAtSpawnerHeightWithIdentityRotation()
+    {
+        // Arrange
+        bossPrefab = new GameObject("TestBossPrefab");
+        bossPrefab.SetActive(false);
+
+        spawnerObject.transform.position =
+            new Vector3(0f, 8f, 0f);
+
+        SetField("enemyBossPrefab", bossPrefab);
+
+        // Act
+        spawner.SpawnBoss();
+
+        spawnedBoss =
+            GameObject.Find("TestBossPrefab(Clone)");
+
+        // Assert
+        Assert.IsNotNull(spawnedBoss);
+        Assert.AreEqual(
+            new Vector3(0f, 8f, 0f),
+            spawnedBoss.transform.position);
+
+        Assert.Less(
+            Quaternion.Angle(
+                Quaternion.identity,
+                spawnedBoss.transform.rotation),
+            0.01f);
+    }
+
+    private ObjectPool<GameObject> GetEnemyPool(Enemy enemy)
+    {
+        FieldInfo field = typeof(Enemy).GetField(
+            "enemyPool",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+
+        Assert.IsNotNull(field, "Missing field: enemyPool");
+        return (ObjectPool<GameObject>)field.GetValue(enemy);
+    }
+
+    private EnemySpawner GetEnemySpawner(Enemy enemy)
+    {
+        FieldInfo field = typeof(Enemy).GetField(
+            "spawner",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+
+        Assert.IsNotNull(field, "Missing field: spawner");
+        return (EnemySpawner)field.GetValue(enemy);
+    }
+
+    private T GetField<T>(string name)
+    {
+        FieldInfo field = typeof(EnemySpawner).GetField(
+            name,
+            BindingFlags.Instance | BindingFlags.NonPublic);
+
+        Assert.IsNotNull(field, "Missing field: " + name);
+        return (T)field.GetValue(spawner);
+    }
 }

@@ -80,7 +80,10 @@ public class Enemy : MonoBehaviour
         }
 
         healthManager?.SetHealth(50);
-        stateMachine.ChangeState(new ChaseState(this));
+        if (stateMachine != null)
+        {
+            stateMachine.ChangeState(new ChaseState(this));
+        }
     }
 
     protected virtual void Start()
