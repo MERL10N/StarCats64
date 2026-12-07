@@ -20,6 +20,7 @@ public abstract class Weapon : MonoBehaviour
     void Start()
     {
         referenceManager = ReferenceManager.Instance;
+        
         PauseEvent = referenceManager.PauseManager.pausedEvent;
         ResumeEvent = referenceManager.PauseManager.resumedEvent;
         PauseEvent.AddListener(onPauseTrigger);
@@ -29,6 +30,8 @@ public abstract class Weapon : MonoBehaviour
     // ReSharper disable Unity.PerformanceAnalysis
     protected void Fire()
     {
+        referenceManager = ReferenceManager.Instance;
+
         if (!(Time.time >= nextFireTime))
             return;
         
@@ -39,6 +42,11 @@ public abstract class Weapon : MonoBehaviour
                 currentAmmo--;
 
             FireWeapon();
+        }
+
+        if (referenceManager && referenceManager.AudioManager.sfxSource)
+        {
+            referenceManager.AudioManager.PlaySFX(referenceManager.AudioManager.sfxSource.clip);
         }
     }
     protected abstract void FireWeapon();

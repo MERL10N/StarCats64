@@ -47,14 +47,11 @@ public class MainMenuManager : MonoBehaviour
 
     private IEnumerator StartGameplay()
     {
-        isLoading = true;
+        //isLoading = true;
         Time.timeScale = 1f;
 
         yield return SceneManager.LoadSceneAsync(
             gameplayScene, LoadSceneMode.Additive);
-
-        //yield return SceneManager.LoadSceneAsync(
-        //    levelUIScene, LoadSceneMode.Additive);
 
         SceneManager.SetActiveScene(
             SceneManager.GetSceneByName(gameplayScene));

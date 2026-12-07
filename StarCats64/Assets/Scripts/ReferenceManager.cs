@@ -10,6 +10,7 @@ public class ReferenceManager : MonoBehaviour
     public HealthManager HealthManager;
     public EnemySpawner EnemySpawner;
     public LevelManager LevelManager;
+    public AudioManager AudioManager;
     public Weapon playerRocket;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 

@@ -2,6 +2,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Reflection;
+using UnityEngine.Events;
 
 public class LevelManager : MonoBehaviour
 {
@@ -21,16 +22,19 @@ public class LevelManager : MonoBehaviour
     private const string mainMenuScene = "MainMenu";
 
     public int CurrentLevel => levelsMode.CurrentLevel;
-    
+    public UnityEvent resetEnemies;
+
     private ReferenceManager referenceManager;
 
     private void Awake()
     {
         referenceManager = ReferenceManager.Instance;
         levelsMode = new LevelsMode();
+        resetEnemies = new UnityEvent();
+        SceneManager.activeSceneChanged += ChangedActiveScene;
 
         int unlockedLevel = Mathf.Clamp(
-            PlayerPrefs.GetInt(unlockedLevelKey, 1), 1, 2);
+          PlayerPrefs.GetInt(unlockedLevelKey, 1), 1, 2);
 
         int requestedLevel = PlayerPrefs.GetInt(startingLevelKey, 1);
 
@@ -46,6 +50,33 @@ public class LevelManager : MonoBehaviour
             levelCompletePanel.SetActive(false);
 
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
+
+        StartLevel();
+
+        Debug.Log("Starting Level " + CurrentLevel);
+    }
+
+    private void ChangedActiveScene(Scene current, Scene next)
+    {
+        int unlockedLevel = Mathf.Clamp(
+           PlayerPrefs.GetInt(unlockedLevelKey, 1), 1, 2);
+
+        int requestedLevel = PlayerPrefs.GetInt(startingLevelKey, 1);
+
+        int startingLevel = Mathf.Clamp(
+            requestedLevel, 1, unlockedLevel);
+
+        levelsMode.StartAtLevel(startingLevel);
+
+        completionShown = false;
+        Time.timeScale = 1f;
+
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(false);
+
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+
+        StartLevel();
 
         Debug.Log("Starting Level " + CurrentLevel);
     }
@@ -162,16 +193,37 @@ public class LevelManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         referenceManager = ReferenceManager.Instance;
-        referenceManager.DialogueManager.StartNextStory();
-        referenceManager.PauseManager.ResumeGame();
-        Debug.Log("Starting Level " + CurrentLevel);
-        referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
-        referenceManager.playerRocket.currentAmmo = 5;
+        if (referenceManager.DialogueManager != null) referenceManager.DialogueManager.StartNextStory();
+        if (referenceManager.HealthManager != null) referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
+        if (referenceManager.playerRocket != null) referenceManager.playerRocket.currentAmmo = 5;
+        if (referenceManager.EnemySpawner != null) resetEnemies.Invoke();
+        if (referenceManager.ScoreManager != null) referenceManager.ScoreManager.ResetScore();
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
+
+        Debug.Log(levelsMode.GetObjective().GetType().Name);
+        if (levelsMode.GetObjective().GetType().Name == "BossObjective")
+        {
+            Debug.Log("Boss started");
+            if (referenceManager.EnemySpawner != null) referenceManager.EnemySpawner.SpawnBoss();
+        }
+
+        else if (referenceManager.EnemySpawner != null)
+        {
+            referenceManager.EnemySpawner.enabled = true;
+            referenceManager.EnemySpawner.ClearAllEnemies();
+        }
+
+        if (referenceManager.PauseManager != null) referenceManager.PauseManager.ResumeGame();
+
     }
 
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
+        int unlockedLevel = Mathf.Min(CurrentLevel, 2);
+        PlayerPrefs.SetInt(unlockedLevelKey, unlockedLevel);
+        PlayerPrefs.Save();
         SceneManager.LoadScene(mainMenuScene);
     }
 

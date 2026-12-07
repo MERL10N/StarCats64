@@ -5,12 +5,12 @@ public class HealthManager : MonoBehaviour
     [SerializeField] int health;
     [SerializeField] int maxHealth;
 
-    private ReferenceManager referenceManaegr;
+    private ReferenceManager referenceManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         health = maxHealth;
-        referenceManaegr = ReferenceManager.Instance;
+        referenceManager = ReferenceManager.Instance;
     }
 
     // Update is called once per frame
@@ -21,9 +21,10 @@ public class HealthManager : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health -= damage;
+        if (gameObject.name == "Ship") referenceManager.ScoreManager.DecreaseScore(1);
         if (health <= 0)
         {
-            referenceManaegr.LevelManager.CheckGameOver();
+            referenceManager.LevelManager.CheckGameOver();
         }
     }
 

@@ -8,17 +8,17 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     public AudioSource musicSource;
     public AudioSource sfxSource;
-    private void Awake()
-    {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
+    public AudioSource explodeSource;
+    //private void Start()
+    //{
+    //    if (Instance != null)
+    //    {
+    //        return;
+    //    }
 
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
+    //    Instance = this;
+    //    //DontDestroyOnLoad(gameObject);
+    //}
     public void PlayMusic(AudioClip clip)
     {
         if (clip == null || musicSource == null) return;
@@ -37,6 +37,12 @@ public class AudioManager : MonoBehaviour
     {
         if (clip != null && sfxSource != null)
             sfxSource.PlayOneShot(clip);
+    }
+
+    public void PlayExplode(AudioClip clip)
+    {
+        if (clip != null && explodeSource != null)
+            explodeSource.PlayOneShot(clip);
     }
     public void SetMusicVolume(float volume)
     {
