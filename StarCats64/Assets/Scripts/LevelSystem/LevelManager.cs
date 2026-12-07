@@ -193,11 +193,11 @@ public class LevelManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         referenceManager = ReferenceManager.Instance;
-        if (referenceManager.DialogueManager != null) referenceManager.DialogueManager.StartNextStory();
-        if (referenceManager.HealthManager != null) referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
-        if (referenceManager.playerRocket != null) referenceManager.playerRocket.currentAmmo = 5;
-        if (referenceManager.EnemySpawner != null) resetEnemies.Invoke();
-        if (referenceManager.ScoreManager != null) referenceManager.ScoreManager.ResetScore();
+        if (referenceManager != null && referenceManager.DialogueManager != null) referenceManager.DialogueManager.StartNextStory();
+        if (referenceManager != null && referenceManager.HealthManager != null) referenceManager.HealthManager.SetHealth(referenceManager.HealthManager.GetMaxHealth());
+        if (referenceManager != null && referenceManager.playerRocket != null) referenceManager.playerRocket.currentAmmo = 5;
+        if (referenceManager != null && referenceManager.EnemySpawner != null) resetEnemies.Invoke();
+        if (referenceManager != null && referenceManager.ScoreManager != null) referenceManager.ScoreManager.ResetScore();
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
         if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
 
@@ -208,13 +208,13 @@ public class LevelManager : MonoBehaviour
             if (referenceManager.EnemySpawner != null) referenceManager.EnemySpawner.SpawnBoss();
         }
 
-        else if (referenceManager.EnemySpawner != null)
+        else if (referenceManager != null && referenceManager.EnemySpawner != null)
         {
             referenceManager.EnemySpawner.enabled = true;
             referenceManager.EnemySpawner.ClearAllEnemies();
         }
 
-        if (referenceManager.PauseManager != null) referenceManager.PauseManager.ResumeGame();
+        if (referenceManager != null && referenceManager.PauseManager != null) referenceManager.PauseManager.ResumeGame();
 
     }
 

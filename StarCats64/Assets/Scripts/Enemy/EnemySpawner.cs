@@ -100,6 +100,8 @@ public class EnemySpawner : MonoBehaviour
 
     public void ClearAllEnemies()
     {
+        if (enemyPools == null) return;
+
         foreach (ObjectPool<GameObject> enemyPool in enemyPools.Values)
         {
             enemyPool.Dispose();
